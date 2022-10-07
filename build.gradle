@@ -7,9 +7,9 @@
 
 buildscript {
     // ext 必须在 buildscript 块内，所以含 ext 的 gradle 的导入也要放在这里
-    apply from: "${rootDir}/config/versionConfigs.gradle"
-    // apply from: "config/versionConfigs.gradle" // 效果同上
-    apply from: "${rootDir}/config/libConfigs.gradle"
+    apply from: "${rootDir}/config/versionExt.gradle"
+    // apply from: "config/versionExt.gradle" // 效果同上
+    apply from: "${rootDir}/config/dependencyExt.gradle"
 
     repositories {
         google()

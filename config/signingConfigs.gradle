@@ -30,6 +30,9 @@ ext {
 android {
     /** signingConfigs：签名信息配置，必须放在 buildTypes 之前。 */
     signingConfigs {
+        // 测试版本的签名配置
+        debug {
+        }
         // 发布版本的签名配置
         release {
             storeFile RELEASE_STORE_FILE

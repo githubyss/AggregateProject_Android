@@ -1,4 +1,4 @@
-apply from: "${rootDir}/config/versionConfigs.gradle"
+apply from: "${rootDir}/config/versionExt.gradle"
 
 android {
     compileOptions {

@@ -1,4 +1,4 @@
-apply from: "${rootDir}/config/versionConfigs.gradle"
+apply from: "${rootDir}/config/versionExt.gradle"
 
 ext {
     dependenciesLib = [
@@ -75,10 +75,10 @@ ext {
             google_zxing_android_integration: "com.google.zxing:android-integration:$dependenciesVersion.google_zxing_android_version",
 
             /** Zxing Android Embedded */
-            zxing_android_embedded: "com.journeyapps:zxing-android-embedded:$dependenciesVersion.zxing_android_embedded_version",
+            journeyapps_zxing_android_embedded: "com.journeyapps:zxing-android-embedded:$dependenciesVersion.journeyapps_zxing_android_embedded_version",
 
             /** Zxing Lite */
-            zxing_lite: "com.king.zxing:zxing-lite:$dependenciesVersion.zxing_lite_version",
+            king_zxing_lite: "com.king.zxing:zxing-lite:$dependenciesVersion.king_zxing_lite_version",
 
             /** Bumptech Glide */
             bumptech_glide: "com.github.bumptech.glide:glide:$dependenciesVersion.bumptech_glide_version",
@@ -88,6 +88,9 @@ ext {
             airbnb_lottie: "com.airbnb.android:lottie:$dependenciesVersion.airbnb_lottie_version",
             airbnb_lottie_compose: "com.airbnb.android:lottie-compose:$dependenciesVersion.airbnb_lottie_version",
 
+            /** Sahasbhop ApngView */
+            sahasbhop_apng_view: "com.github.sahasbhop:apng-view:$dependenciesVersion.sahasbhop_apng_view_version",
+
             /** Coil */
             coil: "io.coil-kt:coil:$dependenciesVersion.coil_version",
             coil_gif: "io.coil-kt:coil-gif:$dependenciesVersion.coil_version",
@@ -95,6 +98,10 @@ ext {
 
             /** Joda Time */
             joda_time: "joda-time:joda-time:$dependenciesVersion.joda_time_version",
+
+            /** Jsoup */
+            jsoup: "org.jsoup:jsoup:$dependenciesVersion.jsoup_version",
+            // jsoup: [group: "org.jsoup", name: "jsoup", version: "$dependenciesVersion.jsoup_version"],
 
             /** Alibaba ARouter */
             alibaba_arouter: "com.alibaba:arouter-api:$dependenciesVersion.alibaba_arouter_version",

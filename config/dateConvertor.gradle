@@ -15,3 +15,8 @@ def date2VersionCode() {
 
     return code;
 }
+
+// 获取时间，添加到发布版本中
+def releaseTime() {
+    return new Date().format("yyyyMMdd", TimeZone.getTimeZone("UTC"))
+}
