@@ -1,18 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
-  <component name="CheckStyle-IDEA">
-    <option name="configuration">
-      <map>
-        <entry key="active-configuration-0" value="LOCAL_FILE:C:/Users/16072015/.AndroidStudio2.2/config/plugins/CheckStyle-IDEA/classes/cuntom_idea_checks.xml:The custom Checkstyle rules" />
-        <entry key="checkstyle-version" value="8.41.1" />
-        <entry key="copy-libs" value="true" />
-        <entry key="location-0" value="BUNDLED:(bundled):Sun Checks;All" />
-        <entry key="location-1" value="BUNDLED:(bundled):Google Checks;All" />
-        <entry key="location-2" value="LOCAL_FILE:C:/Users/16072015/.AndroidStudio2.2/config/plugins/CheckStyle-IDEA/classes/cuntom_idea_checks.xml:The custom Checkstyle rules;All" />
-        <entry key="scan-before-checkin" value="false" />
-        <entry key="scanscope" value="JavaOnly" />
-        <entry key="suppress-errors" value="false" />
-      </map>
+  <component name="CheckStyle-IDEA" serialisationVersion="2">
+    <checkstyleVersion>8.41.1</checkstyleVersion>
+    <scanScope>JavaOnly</scanScope>
+    <copyLibs>true</copyLibs>
+    <option name="thirdPartyClasspath" />
+    <option name="activeLocationIds">
+      <option value="2a2a7515-6aa2-4dd0-a731-50182ae73042" />
+    </option>
+    <option name="locations">
+      <list>
+        <ConfigurationLocation id="bundled-sun-checks" type="BUNDLED" scope="All" description="Sun Checks">(bundled)</ConfigurationLocation>
+        <ConfigurationLocation id="bundled-google-checks" type="BUNDLED" scope="All" description="Google Checks">(bundled)</ConfigurationLocation>
+        <ConfigurationLocation id="2a2a7515-6aa2-4dd0-a731-50182ae73042" type="LOCAL_FILE" scope="All" description="The custom Checkstyle rules">C:/Users/16072015/.AndroidStudio2.2/config/plugins/CheckStyle-IDEA/classes/cuntom_idea_checks.xml</ConfigurationLocation>
+      </list>
     </option>
   </component>
 </project>

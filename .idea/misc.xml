@@ -48,6 +48,11 @@
         <entry key="..\:/Workspace/Programming/Android/ace/Integrated/CommonKitSdk_Android/src/main/res/common/layout/comui_fragment_base.xml" value="0.1" />
         <entry key="..\:/Workspace/Programming/Android/ace/Integrated/CommonKitSdk_Android/src/main/res/common/layout/comui_toolbar_base.xml" value="0.1515625" />
         <entry key="..\:/Workspace/Programming/Android/ace/Integrated/CommonNetSdk_Android/src/app/res/homepage/layout/comkit_fragment_homepage.xml" value="0.18177083333333333" />
+        <entry key="..\:/Workspace/Programming/Android/ace/Integrated/CommonResSdk_Android/src/app/res/homepage/layout/comres_activity_homepage.xml" value="0.1" />
+        <entry key="..\:/Workspace/Programming/Android/ace/Integrated/CommonResSdk_Android/src/app/res/theme/layout/comres_activity_theme.xml" value="0.33" />
+        <entry key="..\:/Workspace/Programming/Android/ace/Integrated/CommonResSdk_Android/src/app/res/theme/layout/comres_activity_theme_sample.xml" value="0.2601851851851852" />
+        <entry key="..\:/Workspace/Programming/Android/ace/Integrated/CommonResSdk_Android/src/app/res/theme/layout/comres_activity_theme_sample_no_toolbar.xml" value="0.27314814814814814" />
+        <entry key="..\:/Workspace/Programming/Android/ace/Integrated/CommonResSdk_Android/src/app/res/theme/layout/comres_activity_theme_sample_toolbar.xml" value="0.27314814814814814" />
         <entry key="..\:/Workspace/Programming/Android/ace/Integrated/CommonResSdk_Android/src/main/res/activity/layout/comres_activity_base.xml" value="0.17604166666666668" />
         <entry key="..\:/Workspace/Programming/Android/ace/Integrated/CommonResSdk_Android/src/main/res/activity/layout/comres_activity_base_toolbar.xml" value="0.1546875" />
         <entry key="..\:/Workspace/Programming/Android/ace/Integrated/CommonResSdk_Android/src/main/res/button/drawable/comres_button_checkbox_bg_rectangle_micro_gray_blue.xml" value="0.1296875" />
@@ -95,6 +100,14 @@
         <entry key="..\:/Workspace/Programming/Android/ace/Integrated/CommonResSdk_Android/src/main/res/launcher/mipmap-anydpi-v26/comres_ic_launcher_round.xml" value="0.15185185185185185" />
         <entry key="..\:/Workspace/Programming/Android/ace/Integrated/CommonResSdk_Android/src/main/res/launcher/mipmap-anydpi-v26/comui_ic_launcher_round.xml" value="0.16927083333333334" />
         <entry key="..\:/Workspace/Programming/Android/ace/Integrated/CommonResSdk_Android/src/main/res/mipmap-anydpi-v26/comres_ic_launcher.xml" value="0.1" />
+        <entry key="..\:/Workspace/Programming/Android/ace/Integrated/CommonResSdk_Android/src/main/res/separator/drawable/comres_separator_gray_horizontal_line_solid_1dp.xml" value="0.18" />
+        <entry key="..\:/Workspace/Programming/Android/ace/Integrated/CommonResSdk_Android/src/main/res/separator/drawable/comres_separator_gray_vertical_line_dash_1dp.xml" value="0.218" />
+        <entry key="..\:/Workspace/Programming/Android/ace/Integrated/CommonResSdk_Android/src/main/res/separator/drawable/comres_separator_gray_vertical_line_dot_1dp.xml" value="0.218" />
+        <entry key="..\:/Workspace/Programming/Android/ace/Integrated/CommonResSdk_Android/src/main/res/separator/drawable/comres_separator_gray_vertical_line_solid_1dp.xml" value="0.1755" />
+        <entry key="..\:/Workspace/Programming/Android/ace/Integrated/CommonResSdk_Android/src/main/res/separator/drawable/comres_separator_horizontal_gray_line_dot_2dp.xml" value="0.1795" />
+        <entry key="..\:/Workspace/Programming/Android/ace/Integrated/CommonResSdk_Android/src/main/res/separator/drawable/comres_separator_horizontal_line_dash_gray.xml" value="0.1795" />
+        <entry key="..\:/Workspace/Programming/Android/ace/Integrated/CommonResSdk_Android/src/main/res/separator/drawable/comres_separator_horizontal_line_dash_lightgray.xml" value="0.1795" />
+        <entry key="..\:/Workspace/Programming/Android/ace/Integrated/CommonResSdk_Android/src/main/res/separator/drawable/comres_separator_horizontal_line_dot_gray.xml" value="0.33" />
         <entry key="..\:/Workspace/Programming/Android/ace/Integrated/CommonResSdk_Android/src/main/res/spinner/drawable/comres_spinner_blue.xml" value="0.166" />
         <entry key="..\:/Workspace/Programming/Android/ace/Integrated/CommonResSdk_Android/src/main/res/spinner/drawable/comres_spinner_pop.xml" value="0.163" />
         <entry key="..\:/Workspace/Programming/Android/ace/Integrated/CommonResSdk_Android/src/main/res/spinner/layout/comres_spinner_blue.xml" value="0.33" />
@@ -268,6 +281,10 @@
         <entry key="..\:/Workspace/Programming/Android/ace/Integrated/CommonUiSdk_Android/src/main/res/recycler_view/three_layer/layout/item_layout_with_layout_manager.xml" value="0.17447916666666666" />
         <entry key="..\:/Workspace/Programming/Android/ace/Integrated/CommonUiSdk_Android/src/main/res/recycler_view/three_layer/layout/list_item_home_simple_product.xml" value="0.1" />
         <entry key="..\:/Workspace/Programming/Android/ace/Integrated/CommonUiSdk_Android/src/main/res/recycler_view/three_layer/layout/page_item_layout_home_asset_part.xml" value="0.19635416666666666" />
+        <entry key="..\:/Workspace/Programming/Android/ace/Integrated/CommonUiSdk_Android/src/main/res/separator/drawable/comui_separator_horizontal_line_dash_gray.xml" value="0.21" />
+        <entry key="..\:/Workspace/Programming/Android/ace/Integrated/CommonUiSdk_Android/src/main/res/separator/drawable/comui_separator_horizontal_line_gray.xml" value="0.1824074074074074" />
+        <entry key="..\:/Workspace/Programming/Android/ace/Integrated/CommonUiSdk_Android/src/main/res/separator/drawable/comui_separator_horizontal_line_solid_gray.xml" value="0.168" />
+        <entry key="..\:/Workspace/Programming/Android/ace/Integrated/CommonUiSdk_Android/src/main/res/separator/layout/comui_view_separator_horizontal_gray.xml" value="0.26851851851851855" />
         <entry key="..\:/Workspace/Programming/Android/ace/Integrated/CommonUiSdk_Android/src/main/res/slide_to_refresh_scroll_view/layout/header_circular_progress.xml" value="0.24444444444444444" />
         <entry key="..\:/Workspace/Programming/Android/ace/Integrated/CommonUiSdk_Android/src/main/res/spinner/drawable/comui_spinner_bg_blue.xml" value="0.2435" />
         <entry key="..\:/Workspace/Programming/Android/ace/Integrated/CommonUiSdk_Android/src/main/res/spinner/drawable/comui_spinner_dropdown_white.xml" value="0.2435" />
