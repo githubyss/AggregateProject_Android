@@ -17,15 +17,15 @@
 //      */
 //     assemble = [
 //             shellApp: '', // 打包容器 App module 名字
-//             launchApp: 'SampleKotlinLibrary_Android',
-//             // launchApp: DesignPatternLibrary_Android,
-//             // launchApp: CommonKitSdk_Android,
-//             // launchApp: CommonUiSdk_Android,
-//             // launchApp: CommonNetSdk_Android,
-//             // launchApp: SampleListSdk_Android,
-//             // launchApp: AccessibilityAutomaticAppModule_Android,
-//             // launchApp: MorseCodeAppModule_Android,
-//             // launchApp: MorseCodeKitSdk_Android,
+//             launchApp: 'DemoKotlinLibrary',
+//             // launchApp: DesignPatternLibrary,
+//             // launchApp: CommonKit,
+//             // launchApp: CommonUi,
+//             // launchApp: CommonNet,
+//             // launchApp: DemoListLibrary,
+//             // launchApp: AppAutomatic,
+//             // launchApp: AppMorseCode,
+//             // launchApp: KitMorseCode,
 //             // launchApp: '', // 被启动的组件的名字，打包发布时一定为外壳 App
 //             buildAll: true, // 是否整编 App：true 壳 App 打包会依赖 allComponents；false 打包会依赖 loadComponents
 //             allComponents: '', // 所有业务组件 App 的 module 名字

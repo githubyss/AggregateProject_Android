@@ -1,0 +1,129 @@
+// // rootProject.name='IntegratedProject'
+//
+// Properties properties = new Properties()
+// File propertyFile = new File("${rootDir.getAbsolutePath()}/gradle.properties")
+// InputStream inputStream = propertyFile.newDataInputStream()
+// properties.load(inputStream)
+// def launchApp = properties.getProperty('launchApp')
+// def buildAll = properties.getProperty('buildAll')
+//
+// println "settings: ${settings}"
+// println "settingsDir: ${settingsDir}"
+// println "rootProject: ${rootProject}"
+// println "rootDir: ${rootDir}"
+//
+// println "launchApp: ${launchApp}"
+// println "buildAll: ${buildAll}"
+//
+// include ':CommonLib'
+// project(':CommonLib').projectDir = new File(settingsDir, '../CommonLib')
+// include ':CommonRes'
+// project(':CommonRes').projectDir = new File(settingsDir, '../CommonRes')
+// include ':CommonBase'
+// project(':CommonBase').projectDir = new File(settingsDir, '../CommonBase')
+// include ':DesignPatternLibrary_Android'
+// project(':DesignPatternLibrary_Android').projectDir = new File(settingsDir, '../DesignPatternLibrary_Android')
+//
+// if (buildAll.toBoolean()) {
+//     include ':app'
+//     project(':app').projectDir = new File(settingsDir, '../app')
+//     include ':CommonKit'
+//     project(':CommonKit').projectDir = new File(settingsDir, '../CommonKit')
+//     include ':CommonUi'
+//     project(':CommonUi').projectDir = new File(settingsDir, '../CommonUi')
+//     include ':CommonNet'
+//     project(':CommonNet').projectDir = new File(settingsDir, '../CommonNet')
+//     include ':SampleKotlinLibrary_Android'
+//     project(':SampleKotlinLibrary_Android').projectDir = new File(settingsDir, '../SampleKotlinLibrary_Android')
+//     include ':SampleArchitectureLibrary_Android'
+//     project(':SampleArchitectureLibrary_Android').projectDir = new File(settingsDir, '../SampleArchitectureLibrary_Android')
+//     include ':SampleListAppModule_Android'
+//     project(':SampleListAppModule_Android').projectDir = new File(settingsDir, '../SampleListAppModule_Android')
+//     include ':AppAutomaticModule_Android'
+//     project(':AppAutomaticModule_Android').projectDir = new File(settingsDir, '../AppAutomaticModule_Android')
+//     include ':KitAccessibilitySdk_Android'
+//     project(':KitAccessibilitySdk_Android').projectDir = new File(settingsDir, '../KitAccessibilitySdk_Android')
+//     include ':AppFakeModule_Android'
+//     project(':AppFakeModule_Android').projectDir = new File(settingsDir, '../AppFakeModule_Android')
+//     include ':AppMorseCodeModule_Android'
+//     project(':AppMorseCodeModule_Android').projectDir = new File(settingsDir, '../AppMorseCodeModule_Android')
+//     include ':KitMorseCodeSdk_Android'
+//     project(':KitMorseCodeSdk_Android').projectDir = new File(settingsDir, '../KitMorseCodeSdk_Android')
+// }
+//
+// if (launchApp == "CommonKit") {
+//     include ':CommonKit'
+//     project(':CommonKit').projectDir = new File(settingsDir, '../CommonKit')
+// }
+//
+// if (launchApp == "CommonUi") {
+//     include ':CommonUi'
+//     project(':CommonUi').projectDir = new File(settingsDir, '../CommonUi')
+//     include ':CommonKit'
+//     project(':CommonKit').projectDir = new File(settingsDir, '../CommonKit')
+//     include ':CommonNet'
+//     project(':CommonNet').projectDir = new File(settingsDir, '../CommonNet')
+// }
+//
+// if (launchApp == "CommonNet") {
+//     include ':CommonNet'
+//     project(':CommonNet').projectDir = new File(settingsDir, '../CommonNet')
+//     include ':CommonKit'
+//     project(':CommonKit').projectDir = new File(settingsDir, '../CommonKit')
+// }
+//
+// if (launchApp == "SampleKotlinLibrary_Android") {
+//     include ':SampleKotlinLibrary_Android'
+//     project(':SampleKotlinLibrary_Android').projectDir = new File(settingsDir, '../SampleKotlinLibrary_Android')
+//     include ':CommonKit'
+//     project(':CommonKit').projectDir = new File(settingsDir, '../CommonKit')
+// }
+//
+// if (launchApp == "SampleArchitectureLibrary_Android") {
+//     include ':SampleArchitectureLibrary_Android'
+//     project(':SampleArchitectureLibrary_Android').projectDir = new File(settingsDir, '../SampleArchitectureLibrary_Android')
+//     include ':CommonKit'
+//     project(':CommonKit').projectDir = new File(settingsDir, '../CommonKit')
+// }
+//
+// if (launchApp == "SampleListAppModule_Android") {
+//     include ':SampleListAppModule_Android'
+//     project(':SampleListAppModule_Android').projectDir = new File(settingsDir, '../SampleListAppModule_Android')
+//     include ':CommonNet'
+//     project(':CommonNet').projectDir = new File(settingsDir, '../CommonNet')
+//     include ':CommonUi'
+//     project(':CommonUi').projectDir = new File(settingsDir, '../CommonUi')
+//     include ':CommonKit'
+//     project(':CommonKit').projectDir = new File(settingsDir, '../CommonKit')
+// }
+//
+// if (launchApp == "AppAutomaticModule_Android") {
+//     include ':AppAutomaticModule_Android'
+//     project(':AppAutomaticModule_Android').projectDir = new File(settingsDir, '../AppAutomaticModule_Android')
+//     include ':KitAccessibilitySdk_Android'
+//     project(':KitAccessibilitySdk_Android').projectDir = new File(settingsDir, '../KitAccessibilitySdk_Android')
+//     include ':CommonUi'
+//     project(':CommonUi').projectDir = new File(settingsDir, '../CommonUi')
+//     include ':CommonKit'
+//     project(':CommonKit').projectDir = new File(settingsDir, '../CommonKit')
+// }
+//
+// if (launchApp == "AppFakeModule_Android") {
+//     include ':AppFakeModule_Android'
+//     project(':AppFakeModule_Android').projectDir = new File(settingsDir, '../AppFakeModule_Android')
+//     include ':CommonUi'
+//     project(':CommonUi').projectDir = new File(settingsDir, '../CommonUi')
+//     include ':CommonKit'
+//     project(':CommonKit').projectDir = new File(settingsDir, '../CommonKit')
+// }
+//
+// if (launchApp == "AppMorseCodeModule_Android") {
+//     include ':AppMorseCodeModule_Android'
+//     project(':AppMorseCodeModule_Android').projectDir = new File(settingsDir, '../AppMorseCodeModule_Android')
+//     include ':KitMorseCodeSdk_Android'
+//     project(':KitMorseCodeSdk_Android').projectDir = new File(settingsDir, '../KitMorseCodeSdk_Android')
+//     include ':CommonUi'
+//     project(':CommonUi').projectDir = new File(settingsDir, '../CommonUi')
+//     include ':CommonKit'
+//     project(':CommonKit').projectDir = new File(settingsDir, '../CommonKit')
+// }

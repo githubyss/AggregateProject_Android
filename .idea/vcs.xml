@@ -1,21 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="VcsDirectoryMappings">
-    <mapping directory="$PROJECT_DIR$/../AccessibilityAutomaticAppModule_Android" vcs="Git" />
-    <mapping directory="$PROJECT_DIR$/../AccessibilityKitSdk_Android" vcs="Git" />
-    <mapping directory="$PROJECT_DIR$/../CommonBaseSdk_Android" vcs="Git" />
-    <mapping directory="$PROJECT_DIR$/../CommonKitSdk_Android" vcs="Git" />
-    <mapping directory="$PROJECT_DIR$/../CommonLibSdk_Android" vcs="Git" />
-    <mapping directory="$PROJECT_DIR$/../CommonNetSdk_Android" vcs="Git" />
-    <mapping directory="$PROJECT_DIR$/../CommonResSdk_Android" vcs="Git" />
-    <mapping directory="$PROJECT_DIR$/../CommonUiSdk_Android" vcs="Git" />
-    <mapping directory="$PROJECT_DIR$/../DesignPatternLibrary_Android" vcs="Git" />
-    <mapping directory="$PROJECT_DIR$/../FakeAppModule_Android" vcs="Git" />
     <mapping directory="$PROJECT_DIR$" vcs="Git" />
-    <mapping directory="$PROJECT_DIR$/../MorseCodeAppModule_Android" vcs="Git" />
-    <mapping directory="$PROJECT_DIR$/../MorseCodeKitSdk_Android" vcs="Git" />
-    <mapping directory="$PROJECT_DIR$/../SampleArchitectureLibrary_Android" vcs="Git" />
-    <mapping directory="$PROJECT_DIR$/../SampleKotlinLibrary_Android" vcs="Git" />
-    <mapping directory="$PROJECT_DIR$/../SampleListAppModule_Android" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../AppAutomatic" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../AppFake" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../AppMorseCode" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../CommonBase" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../CommonKit" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../CommonLib" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../CommonLifecycle" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../CommonNet" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../CommonRes" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../CommonUi" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../DemoArchitectureLibrary" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../DemoKotlinLibrary" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../DemoListLibrary" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../DesignPatternLibrary" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../KitAccessibility" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../KitMorseCode" vcs="Git" />
   </component>
 </project>
