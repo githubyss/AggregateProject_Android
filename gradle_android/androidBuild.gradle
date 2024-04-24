@@ -1,6 +1,6 @@
-apply from: "${rootDir}/config/featureExt.gradle"
-apply from: "${rootDir}/config/signingConfigs.gradle"
-apply from: "${rootDir}/config/versionExt.gradle"
+apply from: "${rootDir}/gradle_android/androidSigning.gradle"
+apply from: "${rootDir}/gradle_ext/extFeature.gradle"
+apply from: "${rootDir}/gradle_ext/extVersion.gradle"
 
 android {
     /**

@@ -7,16 +7,17 @@
     <mapping directory="$PROJECT_DIR$/../AppMorseCode" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/../CommonBase" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/../CommonKit" vcs="Git" />
-    <mapping directory="$PROJECT_DIR$/../CommonLib" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/../CommonLifecycle" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/../CommonNet" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/../CommonRes" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/../CommonUi" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/../DemoArchitectureLibrary" vcs="Git" />
-    <mapping directory="$PROJECT_DIR$/../DemoKotlinLibrary" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../DemoJavaKotlinLibrary" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/../DemoListLibrary" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/../DesignPatternLibrary" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/../KitAccessibility" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/../KitMorseCode" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../Template" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../app_kts" vcs="Git" />
   </component>
 </project>

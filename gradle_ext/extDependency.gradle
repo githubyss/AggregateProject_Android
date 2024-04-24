@@ -1,4 +1,4 @@
-apply from: "${rootDir}/config/versionExt.gradle"
+apply from: "${rootDir}/gradle_ext/extVersion.gradle"
 
 ext {
     dependenciesLib = [
@@ -18,12 +18,16 @@ ext {
             kotlinx_coroutines_android: "org.jetbrains.kotlinx:kotlinx-coroutines-android:$dependenciesVersion.kotlinx_coroutines_version",
             kotlinx_coroutines_test: "org.jetbrains.kotlinx:kotlinx-coroutines-test:$dependenciesVersion.kotlinx_coroutines_version",
 
+            // /** Android */
+            // android_android: "android:android:$dependenciesVersion.android_android_version",
+
             /** Androidx Compatibility */
             androidx_appcompat: "androidx.appcompat:appcompat:$dependenciesVersion.androidx_appcompat_version",
             androidx_activity_compose: "androidx.activity:activity-compose:$dependenciesVersion.androidx_activity_compose_version",
 
             /** Androidx KTX */
             androidx_core_ktx: "androidx.core:core-ktx:$dependenciesVersion.androidx_core_ktx_version",
+            androidx_activity_ktx: "androidx.activity:activity-ktx:$dependenciesVersion.androidx_activity_ktx_version",
             androidx_fragment_ktx: "androidx.fragment:fragment-ktx:$dependenciesVersion.androidx_fragment_ktx_version",
             androidx_collection_ktx: "androidx.collection:collection-ktx:$dependenciesVersion.androidx_collection_ktx_version", // 依赖 androidx_fragment_ktx 后，会自动导包，可以不显示声明依赖。
 
@@ -59,6 +63,9 @@ ext {
             /** Androidx Room */
             androidx_room: "androidx.room:room-runtime:$dependenciesVersion.androidx_room_version",
             androidx_room_compiler: "androidx.room:room-compiler:$dependenciesVersion.androidx_room_version",
+
+            /** Google Android */
+            google_android: "com.google.android:android:$dependenciesVersion.google_android_version",
 
             /** Google Material */
             google_material: "com.google.android.material:material:$dependenciesVersion.google_material_version",

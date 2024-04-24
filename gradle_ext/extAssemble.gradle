@@ -17,7 +17,7 @@
 //      */
 //     assemble = [
 //             shellApp: '', // 打包容器 App module 名字
-//             launchApp: 'DemoKotlinLibrary',
+//             launchApp: 'DemoJavaKotlinLibrary',
 //             // launchApp: DesignPatternLibrary,
 //             // launchApp: CommonKit,
 //             // launchApp: CommonUi,

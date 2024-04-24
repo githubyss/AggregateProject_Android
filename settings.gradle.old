@@ -15,8 +15,8 @@
 // println "launchApp: ${launchApp}"
 // println "buildAll: ${buildAll}"
 //
-// include ':CommonLib'
-// project(':CommonLib').projectDir = new File(settingsDir, '../CommonLib')
+// include ':Template'
+// project(':Template').projectDir = new File(settingsDir, '../Template')
 // include ':CommonRes'
 // project(':CommonRes').projectDir = new File(settingsDir, '../CommonRes')
 // include ':CommonBase'

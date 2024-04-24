@@ -34,18 +34,21 @@ println("launchApp: $launchApp")
 println("buildAll: $buildAll")
 
 
-include(":CommonLib")
-project(":CommonLib").projectDir = File(settingsDir , "../CommonLib")
+include(":app_kts")
+project(":app_kts").projectDir = File(settingsDir , "../app_kts")
+include(":Template")
+project(":Template").projectDir = File(settingsDir , "../Template")
+
 include(":CommonRes")
 project(":CommonRes").projectDir = File(settingsDir , "../CommonRes")
 include(":CommonBase")
 project(":CommonBase").projectDir = File(settingsDir , "../CommonBase")
 include(":DesignPatternLibrary")
 project(":DesignPatternLibrary").projectDir = File(settingsDir , "../DesignPatternLibrary")
+include(":DemoJavaKotlinLibrary")
+project(":DemoJavaKotlinLibrary").projectDir = File(settingsDir , "../DemoJavaKotlinLibrary")
 
 if (buildAll.toBoolean()) {
-    // include(":app")
-    // project(":app").projectDir = File(settingsDir , "../app")
     include(":CommonLifecycle")
     project(":CommonLifecycle").projectDir = File(settingsDir , "../CommonLifecycle")
     include(":CommonKit")
@@ -54,8 +57,6 @@ if (buildAll.toBoolean()) {
     project(":CommonUi").projectDir = File(settingsDir , "../CommonUi")
     include(":CommonNet")
     project(":CommonNet").projectDir = File(settingsDir , "../CommonNet")
-    include(":DemoKotlinLibrary")
-    project(":DemoKotlinLibrary").projectDir = File(settingsDir , "../DemoKotlinLibrary")
     include(":DemoArchitectureLibrary")
     project(":DemoArchitectureLibrary").projectDir = File(settingsDir , "../DemoArchitectureLibrary")
     include(":DemoListLibrary")
@@ -89,13 +90,6 @@ if (launchApp == "CommonUi") {
 if (launchApp == "CommonNet") {
     include(":CommonNet")
     project(":CommonNet").projectDir = File(settingsDir , "../CommonNet")
-    include(":CommonKit")
-    project(":CommonKit").projectDir = File(settingsDir , "../CommonKit")
-}
-
-if (launchApp == "DemoKotlinLibrary") {
-    include(":DemoKotlinLibrary")
-    project(":DemoKotlinLibrary").projectDir = File(settingsDir , "../DemoKotlinLibrary")
     include(":CommonKit")
     project(":CommonKit").projectDir = File(settingsDir , "../CommonKit")
 }
