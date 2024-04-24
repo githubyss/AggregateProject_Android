@@ -13,6 +13,7 @@
       <module name="Ace.CommonNet" target="17" />
       <module name="Ace.CommonRes" target="17" />
       <module name="Ace.CommonUi" target="17" />
+      <module name="Ace.DemoAndroidLibrary" target="17" />
       <module name="Ace.DemoArchitectureLibrary" target="17" />
       <module name="Ace.DemoListLibrary" target="17" />
       <module name="Ace.DesignPatternLibrary" target="17" />

@@ -45,8 +45,11 @@ include(":CommonBase")
 project(":CommonBase").projectDir = File(settingsDir , "../CommonBase")
 include(":DesignPatternLibrary")
 project(":DesignPatternLibrary").projectDir = File(settingsDir , "../DesignPatternLibrary")
+
 include(":DemoJavaKotlinLibrary")
 project(":DemoJavaKotlinLibrary").projectDir = File(settingsDir , "../DemoJavaKotlinLibrary")
+include(":DemoAndroidLibrary")
+project(":DemoAndroidLibrary").projectDir = File(settingsDir , "../DemoAndroidLibrary")
 
 if (buildAll.toBoolean()) {
     include(":CommonLifecycle")
