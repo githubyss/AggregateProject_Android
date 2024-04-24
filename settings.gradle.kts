@@ -42,8 +42,10 @@ project(":app_kts").projectDir = File(settingsDir , "../app_kts")
 
 include(":DemoJavaKotlinLibrary")
 project(":DemoJavaKotlinLibrary").projectDir = File(settingsDir , "../DemoJavaKotlinLibrary")
-include(":DemoAndroidLibrary")
-project(":DemoAndroidLibrary").projectDir = File(settingsDir , "../DemoAndroidLibrary")
+include(":DemoAndroid")
+project(":DemoAndroid").projectDir = File(settingsDir , "../DemoAndroid")
+include(":DemoAndroidService")
+project(":DemoAndroidService").projectDir = File(settingsDir , "../DemoAndroidService")
 
 if (buildAll.toBoolean()) {
     include(":CommonRes")
