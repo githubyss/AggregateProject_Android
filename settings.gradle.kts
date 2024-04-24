@@ -1,17 +1,18 @@
-// pluginManagement {
-//     repositories {
-//         google()
-//         mavenCentral()
-//         gradlePluginPortal()
-//     }
-// }
-// dependencyResolutionManagement {
-//     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
-//     repositories {
-//         google()
-//         mavenCentral()
-//     }
-// }
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
 
 rootProject.name = "Ace"
 
@@ -36,15 +37,8 @@ println("buildAll: $buildAll")
 
 include(":app_kts")
 project(":app_kts").projectDir = File(settingsDir , "../app_kts")
-include(":Template")
-project(":Template").projectDir = File(settingsDir , "../Template")
-
-include(":CommonRes")
-project(":CommonRes").projectDir = File(settingsDir , "../CommonRes")
-include(":CommonBase")
-project(":CommonBase").projectDir = File(settingsDir , "../CommonBase")
-include(":DesignPatternLibrary")
-project(":DesignPatternLibrary").projectDir = File(settingsDir , "../DesignPatternLibrary")
+// include(":Template")
+// project(":Template").projectDir = File(settingsDir , "../Template")
 
 include(":DemoJavaKotlinLibrary")
 project(":DemoJavaKotlinLibrary").projectDir = File(settingsDir , "../DemoJavaKotlinLibrary")
@@ -52,6 +46,13 @@ include(":DemoAndroidLibrary")
 project(":DemoAndroidLibrary").projectDir = File(settingsDir , "../DemoAndroidLibrary")
 
 if (buildAll.toBoolean()) {
+    include(":CommonRes")
+    project(":CommonRes").projectDir = File(settingsDir , "../CommonRes")
+    include(":CommonBase")
+    project(":CommonBase").projectDir = File(settingsDir , "../CommonBase")
+    include(":DesignPatternLibrary")
+    project(":DesignPatternLibrary").projectDir = File(settingsDir , "../DesignPatternLibrary")
+
     include(":CommonLifecycle")
     project(":CommonLifecycle").projectDir = File(settingsDir , "../CommonLifecycle")
     include(":CommonKit")
