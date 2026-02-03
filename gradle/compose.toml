@@ -1,0 +1,103 @@
+# ============================================
+# Jetpack Compose 相关依赖
+# ============================================
+
+[versions]
+compose-bom = "2024.04.01"
+compose-compiler = "1.5.14"
+accompanist = "0.32.0"
+landscapist = "2.3.6"
+
+# ============================================
+# [libraries] - Compose 库依赖
+# ============================================
+
+[libraries]
+
+# Compose BOM (统一版本管理)
+compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "compose-bom" }
+
+# Compose 基础 (通过 BOM，无需指定版本)
+compose-ui = { group = "androidx.compose.ui", name = "ui" }
+compose-ui-graphics = { group = "androidx.compose.ui", name = "ui-graphics" }
+compose-ui-tooling = { group = "androidx.compose.ui", name = "ui-tooling" }
+compose-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
+compose-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-manifest" }
+compose-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-test-junit4" }
+compose-foundation = { group = "androidx.compose.foundation", name = "foundation" }
+compose-foundation-layout = { group = "androidx.compose.foundation", name = "foundation-layout" }
+compose-material-icons-core = { group = "androidx.compose.material", name = "material-icons-core" }
+compose-material-icons-extended = { group = "androidx.compose.material", name = "material-icons-extended" }
+compose-material3 = { group = "androidx.compose.material3", name = "material3" }
+compose-material = { group = "androidx.compose.material", name = "material" }
+compose-runtime = { group = "androidx.compose.runtime", name = "runtime" }
+compose-runtime-livedata = { group = "androidx.compose.runtime", name = "runtime-livedata" }
+compose-animation = { group = "androidx.compose.animation", name = "animation" }
+compose-animation-graphics = { group = "androidx.compose.animation", name = "animation-graphics" }
+
+# Compose 扩展
+compose-activity = { group = "androidx.activity", name = "activity-compose", version = "1.9.0" }
+compose-viewmodel = { group = "androidx.lifecycle", name = "lifecycle-viewmodel-compose", version = "2.8.0" }
+compose-hilt-navigation = { group = "androidx.hilt", name = "hilt-navigation-compose", version = "1.2.0" }
+compose-constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout-compose", version = "1.0.1" }
+compose-paging = { group = "androidx.paging", name = "paging-compose", version = "3.3.0" }
+
+# Accompanist (Compose 工具库)
+accompanist-systemuicontroller = { group = "com.google.accompanist", name = "accompanist-systemuicontroller", version.ref = "accompanist" }
+accompanist-permissions = { group = "com.google.accompanist", name = "accompanist-permissions", version.ref = "accompanist" }
+accompanist-pager = { group = "com.google.accompanist", name = "accompanist-pager", version.ref = "accompanist" }
+accompanist-pager-indicators = { group = "com.google.accompanist", name = "accompanist-pager-indicators", version.ref = "accompanist" }
+accompanist-swiperefresh = { group = "com.google.accompanist", name = "accompanist-swiperefresh", version.ref = "accompanist" }
+accompanist-placeholder = { group = "com.google.accompanist", name = "accompanist-placeholder", version.ref = "accompanist" }
+accompanist-navigation-animation = { group = "com.google.accompanist", name = "accompanist-navigation-animation", version.ref = "accompanist" }
+accompanist-flowlayout = { group = "com.google.accompanist", name = "accompanist-flowlayout", version.ref = "accompanist" }
+
+# 图片加载 (Compose)
+landscapist-glide = { group = "com.github.skydoves", name = "landscapist-glide", version.ref = "landscapist" }
+landscapist-coil = { group = "com.github.skydoves", name = "landscapist-coil", version.ref = "landscapist" }
+landscapist-fresco = { group = "com.github.skydoves", name = "landscapist-fresco", version.ref = "landscapist" }
+
+# Compose 图表
+compose-charts = { group = "ma.hubert.compose", name = "charts", version = "0.5.0" }
+
+# ============================================
+# [bundles] - Compose 依赖包
+# ============================================
+
+[bundles]
+compose-core = [
+    "compose-ui",
+    "compose-foundation",
+    "compose-material3",
+    "compose-runtime",
+    "compose-activity"
+]
+
+compose-ui-tooling = [
+    "compose-ui-tooling",
+    "compose-ui-tooling-preview"
+]
+
+compose-icons = [
+    "compose-material-icons-core",
+    "compose-material-icons-extended"
+]
+
+compose-accompanist = [
+    "accompanist-systemuicontroller",
+    "accompanist-pager",
+    "accompanist-swiperefresh",
+    "accompanist-placeholder"
+]
+
+compose-image-loading = [
+    "landscapist-glide",
+    "landscapist-coil"
+]
+
+# ============================================
+# [plugins] - Compose 插件
+# ============================================
+
+[plugins]
+compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version = "1.5.14" }

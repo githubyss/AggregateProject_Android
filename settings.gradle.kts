@@ -11,6 +11,15 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        maven(url = "https://jitpack.io")
+    }
+    versionCatalogs {
+        // 创建多个独立的版本目录
+        create("commonLibs") { from(files("gradle/common.toml")) }
+        create("androidLibs") { from(files("gradle/android.toml")) }
+        create("composeLibs") { from(files("gradle/compose.toml")) }
+        create("networkLibs") { from(files("gradle/network.toml")) }
+        create("testLibs") { from(files("gradle/test.toml")) }
     }
 }
 
