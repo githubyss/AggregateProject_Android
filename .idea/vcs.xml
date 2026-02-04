@@ -2,9 +2,8 @@
 <project version="4">
   <component name="VcsDirectoryMappings">
     <mapping directory="$PROJECT_DIR$" vcs="Git" />
-    <mapping directory="$PROJECT_DIR$/../DemoAndroid" vcs="Git" />
-    <mapping directory="$PROJECT_DIR$/../DemoAndroidService" vcs="Git" />
-    <mapping directory="$PROJECT_DIR$/../DemoJavaKotlinLibrary" vcs="Git" />
-    <mapping directory="$PROJECT_DIR$/../app_kts" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../Demo/DemoAndroid" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../Demo/DemoAndroidService" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../Demo/DemoJavaKotlinLibrary" vcs="Git" />
   </component>
 </project>

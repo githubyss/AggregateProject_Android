@@ -1,28 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="CompilerConfiguration">
-    <bytecodeTargetLevel target="1.8">
-      <module name="Ace.app" target="17" />
-      <module name="Ace.app_kts" target="17" />
-      <module name="Ace.AppAutomatic" target="17" />
-      <module name="Ace.AppFake" target="17" />
-      <module name="Ace.AppMorseCode" target="17" />
-      <module name="Ace.CommonBase" target="17" />
-      <module name="Ace.CommonKit" target="17" />
-      <module name="Ace.CommonLifecycle" target="17" />
-      <module name="Ace.CommonNet" target="17" />
-      <module name="Ace.CommonRes" target="17" />
-      <module name="Ace.CommonUi" target="17" />
-      <module name="Ace.DemoAndroid" target="17" />
-      <module name="Ace.DemoAndroidLibrary" target="17" />
-      <module name="Ace.DemoAndroidService" target="17" />
-      <module name="Ace.DemoArchitectureLibrary" target="17" />
-      <module name="Ace.DemoListLibrary" target="17" />
-      <module name="Ace.DesignPatternLibrary" target="17" />
-      <module name="ace.IntegratedProject_Android.DesignPatternLibrary_Android" target="11" />
-      <module name="Ace.KitAccessibility" target="17" />
-      <module name="Ace.KitMorseCode" target="17" />
-      <module name="Ace.Template" target="17" />
-    </bytecodeTargetLevel>
+    <bytecodeTargetLevel target="11" />
   </component>
 </project>
