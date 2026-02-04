@@ -4,12 +4,17 @@
 # ============================================
 
 [versions]
-retrofit = "2.9.0"
+
+retrofit2 = "2.9.0"
 okhttp = "4.12.0"
 moshi = "1.15.1"
 gson = "2.10.1"
 apollo = "3.8.3"
 ktor = "2.3.9"
+okio = "3.6.0"
+okgo = "3.0.4"
+volley = "1.0.19"
+
 
 # ============================================
 # [libraries] - 网络库依赖
@@ -17,13 +22,13 @@ ktor = "2.3.9"
 
 [libraries]
 
-# Retrofit + OkHttp
-retrofit = { group = "com.squareup.retrofit2", name = "retrofit", version.ref = "retrofit" }
-retrofit-converter-moshi = { group = "com.squareup.retrofit2", name = "converter-moshi", version.ref = "retrofit" }
-retrofit-converter-gson = { group = "com.squareup.retrofit2", name = "converter-gson", version.ref = "retrofit" }
-retrofit-converter-scalars = { group = "com.squareup.retrofit2", name = "converter-scalars", version.ref = "retrofit" }
-retrofit-adapter-rxjava2 = { group = "com.squareup.retrofit2", name = "adapter-rxjava2", version.ref = "retrofit" }
-retrofit-adapter-rxjava3 = { group = "com.squareup.retrofit2", name = "adapter-rxjava3", version.ref = "retrofit" }
+# Retrofit2 + OkHttp
+retrofit2 = { group = "com.squareup.retrofit2", name = "retrofit", version.ref = "retrofit2" }
+retrofit2-converter-moshi = { group = "com.squareup.retrofit2", name = "converter-moshi", version.ref = "retrofit2" }
+retrofit2-converter-gson = { group = "com.squareup.retrofit2", name = "converter-gson", version.ref = "retrofit2" }
+retrofit2-converter-scalars = { group = "com.squareup.retrofit2", name = "converter-scalars", version.ref = "retrofit2" }
+retrofit2-adapter-rxjava2 = { group = "com.squareup.retrofit2", name = "adapter-rxjava2", version.ref = "retrofit2" }
+retrofit2-adapter-rxjava3 = { group = "com.squareup.retrofit2", name = "adapter-rxjava3", version.ref = "retrofit2" }
 
 # OkHttp
 okhttp = { group = "com.squareup.okhttp3", name = "okhttp", version.ref = "okhttp" }
@@ -56,6 +61,15 @@ ktor-client-auth = { group = "io.ktor", name = "ktor-client-auth", version.ref =
 ktor-serialization-kotlinx-json = { group = "io.ktor", name = "ktor-serialization-kotlinx-json", version.ref = "ktor" }
 ktor-server-core = { group = "io.ktor", name = "ktor-server-core", version.ref = "ktor" }
 
+# Okio
+okio = { group = "com.squareup.okio", name = "okio", version.ref = "okio" }
+
+# Okgo
+okgo = { group = "com.lzy.net", name = "okgo", version.ref = "okgo" }
+
+# Volley
+volley = { group = "com.mcxiaoke.volley", name = "library", version.ref = "volley" }
+
 # WebSocket
 web-socket = { group = "org.java-websocket", name = "Java-WebSocket", version = "1.5.6" }
 
@@ -67,29 +81,31 @@ chucker-no-op = { group = "com.github.chuckerteam.chucker", name = "library-no-o
 filedownloader = { group = "com.liulishuo.filedownloader", name = "library", version = "1.7.7" }
 
 # 网络状态监测
-network-connection-class = { group = "com.facebook.network.connectionclass", name = "connectionclass", version = "1.0.1" }
+facebook-network-quality = { group = "com.facebook.network.connectionclass", name = "connectionclass", version = "1.0.1" }
+
 
 # ============================================
 # [bundles] - 网络依赖包
 # ============================================
 
 [bundles]
+
 retrofit-okhttp = [
-    "retrofit",
+    "retrofit2",
     "okhttp",
     "okhttp-logging-interceptor"
 ]
 
 retrofit-moshi = [
-    "retrofit",
-    "retrofit-converter-moshi",
+    "retrofit2",
+    "retrofit2-converter-moshi",
     "moshi",
     "moshi-kotlin"
 ]
 
 retrofit-gson = [
-    "retrofit",
-    "retrofit-converter-gson",
+    "retrofit2",
+    "retrofit2-converter-gson",
     "gson"
 ]
 
@@ -106,9 +122,11 @@ apollo-graphql = [
     "apollo-normalized-cache"
 ]
 
+
 # ============================================
 # [plugins] - 网络相关插件
 # ============================================
 
 [plugins]
+
 apollo-graphql = { id = "com.apollographql.apollo3", version = "3.8.3" }

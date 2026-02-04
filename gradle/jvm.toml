@@ -1,0 +1,138 @@
+# ============================================
+# JVM 平台通用依赖配置 (适用于 Kotlin 与 Java)
+# 可用于：后台服务、命令行工具、共享库等
+# ============================================
+
+[versions]
+
+# Kotlin
+kotlin-bom = "1.9.24"
+kotlin = "1.9.24"
+kotlinx-datetime = "0.5.0"
+kotlinx-serialization = "1.6.3"
+kotlinx-coroutines = "1.8.0"
+
+# 编译工具
+ksp = "1.9.24-1.0.20" # KSP 版本通常与 Kotlin 编译器版本绑定
+kotlinx-metadata-jvm = "0.8.0"
+
+# Kotlin 构建插件
+kotlin-gradle-plugin = "1.9.24"
+
+# 通用工具库
+guava = "33.2.1-jre"
+apache-commons = "3.14.0"
+slf4j = "2.0.13"
+google-gson = "2.10.1"
+joda-time = "2.12.5"
+jsoup = "1.16.2"
+
+# 依赖注入
+koin = "3.5.6"
+dagger = "2.51.1"
+hilt = "2.51.1"
+
+# ReactiveX (JVM)
+reactivex-rxjava2 = "2.2.21"
+reactivex-rxandroid2 = "2.1.1"
+reactivex-rxjava3 = "3.1.8"
+reactivex-rxkotlin3 = "3.0.1"
+reactivex-rxandroid3 = "3.0.2"
+
+# Apache Http (已过时，建议升级到 OkHttp)
+apache-httpcore = "4.4.16"
+apache-httpmime = "4.3.6"
+
+
+# ============================================
+# [libraries] - 通用库依赖
+# ============================================
+
+[libraries]
+
+# 关键：使用 `module` 来指定完整的依赖坐标，并且保留 `version.ref`
+# Kotlin BOM (统一版本管理 org.jetbrains.kotlin)
+kotlin-bom = { module = "org.jetbrains.kotlin:kotlin-bom", version.ref = "kotlin-bom" }
+
+# Kotlin 核心 (通过 BOM，无需指定版本)
+kotlin-stdlib = { group = "org.jetbrains.kotlin", name = "kotlin-stdlib"}
+kotlin-stdlib-jdk8 = { group = "org.jetbrains.kotlin", name = "kotlin-stdlib-jdk8" }
+kotlin-reflect = { group = "org.jetbrains.kotlin", name = "kotlin-reflect" }
+
+# Kotlin 扩展
+kotlinx-datetime = { group = "org.jetbrains.kotlinx", name = "kotlinx-datetime", version.ref = "kotlinx-datetime" }
+kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
+
+# 协程 (在 android.toml 中会有 Android 版本，在 test.toml 中会有 Test 版本)
+kotlinx-coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
+kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "kotlinx-coroutines" }
+
+# 通用工具
+guava = { group = "com.google.guava", name = "guava", version.ref = "guava" }
+commons-lang3 = { group = "org.apache.commons", name = "commons-lang3", version.ref = "apache-commons" }
+commons-io = { group = "commons-io", name = "commons-io", version = "2.16.1" }
+slf4j-api = { group = "org.slf4j", name = "slf4j-api", version.ref = "slf4j" }
+google-gson = { group = "com.google.code.gson", name = "gson", version.ref = "google-gson" }
+joda-time = { group = "joda-time", name = "joda-time", version.ref = "joda-time" }
+jsoup = { group = "org.jsoup", name = "jsoup", version.ref = "jsoup" }
+
+# 依赖注入 (JVM 支持)
+koin-core = { group = "io.insert-koin", name = "koin-core", version.ref = "koin" }
+
+# Dagger (JVM 注解处理)
+hilt-core = { group = "com.google.dagger", name = "hilt-core", version.ref = "hilt" }
+hilt-compiler = { group = "com.google.dagger", name = "hilt-compiler", version.ref = "hilt" }
+
+# ReactiveX (JVM)
+reactivex-rxjava2 = { group = "io.reactivex", name = "rxjava", version.ref = "reactivex-rxjava2" }
+reactivex-rxandroid2 = { group = "io.reactivex", name = "rxandroid", version.ref = "reactivex-rxandroid2" }
+reactivex-rxjava3 = { group = "io.reactivex.rxjava3", name = "rxjava", version.ref = "reactivex-rxjava3" }
+reactivex-rxkotlin3 = { group = "io.reactivex.rxjava3", name = "rxkotlin", version.ref = "reactivex-rxkotlin3" }
+reactivex-rxandroid3 = { group = "io.reactivex.rxjava3", name = "rxandroid", version.ref = "reactivex-rxandroid3" }
+
+# Apache Http (JVM)
+apache-httpcore = { group = "org.apache.httpcomponents", name = "httpcore", version.ref = "apache-httpcore" }
+apache-httpmime = { group = "org.apache.httpcomponents", name = "httpmime", version.ref = "apache-httpmime" }
+
+# 编译时工具
+kotlinx-metadata-jvm = { group = "org.jetbrains.kotlinx", name = "kotlinx-metadata-jvm", version.ref = "kotlinx-metadata-jvm" }
+
+
+# ============================================
+# [bundles] - 通用依赖包
+# ============================================
+
+[bundles]
+
+kotlin-common = [
+    "kotlin-stdlib",
+    "kotlin-reflect",
+    "kotlinx-datetime",
+    "kotlinx-serialization-json",
+    "kotlinx-coroutines-core"
+]
+
+utility-libs = [
+    "guava",
+    "commons-lang3",
+    "commons-io",
+    "google-gson",
+    "jsoup"
+]
+
+rxjava2 = ["reactivex-rxjava2", "reactivex-rxandroid2"]
+rxjava3 = ["reactivex-rxjava3", "reactivex-rxkotlin3", "reactivex-rxandroid3"]
+
+
+# ============================================
+# [plugins] - 通用插件
+# ============================================
+
+[plugins]
+
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+kotlin-ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+kotlin-kapt = { id = "org.jetbrains.kotlin.kapt", version.ref = "kotlin" }
+detekt = { id = "io.gitlab.arturbosch.detekt", version = "1.23.6" }
+spotless = { id = "com.diffplug.spotless", version = "6.25.0" }

@@ -3,10 +3,12 @@
 # ============================================
 
 [versions]
+
 compose-bom = "2024.04.01"
 compose-compiler = "1.5.14"
 accompanist = "0.32.0"
 landscapist = "2.3.6"
+
 
 # ============================================
 # [libraries] - Compose 库依赖
@@ -22,8 +24,7 @@ compose-ui = { group = "androidx.compose.ui", name = "ui" }
 compose-ui-graphics = { group = "androidx.compose.ui", name = "ui-graphics" }
 compose-ui-tooling = { group = "androidx.compose.ui", name = "ui-tooling" }
 compose-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
-compose-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-manifest" }
-compose-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-test-junit4" }
+compose-ui-tooling-data = { group = "androidx.compose.ui", name = "ui-tooling-data" }
 compose-foundation = { group = "androidx.compose.foundation", name = "foundation" }
 compose-foundation-layout = { group = "androidx.compose.foundation", name = "foundation-layout" }
 compose-material-icons-core = { group = "androidx.compose.material", name = "material-icons-core" }
@@ -60,11 +61,13 @@ landscapist-fresco = { group = "com.github.skydoves", name = "landscapist-fresco
 # Compose 图表
 compose-charts = { group = "ma.hubert.compose", name = "charts", version = "0.5.0" }
 
+
 # ============================================
 # [bundles] - Compose 依赖包
 # ============================================
 
 [bundles]
+
 compose-core = [
     "compose-ui",
     "compose-foundation",
@@ -95,9 +98,11 @@ compose-image-loading = [
     "landscapist-coil"
 ]
 
+
 # ============================================
 # [plugins] - Compose 插件
 # ============================================
 
 [plugins]
+
 compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version = "1.5.14" }

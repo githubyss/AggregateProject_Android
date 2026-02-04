@@ -4,6 +4,7 @@
 # ============================================
 
 [versions]
+
 junit = "4.13.2"
 junit-jupiter = "5.10.2"
 test-core = "1.5.0"
@@ -11,7 +12,9 @@ espresso = "3.5.1"
 mockk = "1.13.10"
 mockito = "5.11.0"
 robolectric = "4.12.1"
-kotlin-test = "1.9.24"
+kotlin = "1.9.24"
+kotlinx-coroutines = "1.8.0"
+
 
 # ============================================
 # [libraries] - 测试库依赖
@@ -32,6 +35,10 @@ androidx-test-runner = { group = "androidx.test", name = "runner", version = "1.
 androidx-test-rules = { group = "androidx.test", name = "rules", version = "1.5.0" }
 androidx-test-ext-junit = { group = "androidx.test.ext", name = "junit", version = "1.1.5" }
 androidx-test-ext-junit-ktx = { group = "androidx.test.ext", name = "junit-ktx", version = "1.1.5" }
+
+# Compose 测试
+compose-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-test-junit4" }
+compose-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-manifest" }
 
 # Espresso (UI 测试)
 androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espresso" }
@@ -57,17 +64,17 @@ hamcrest-core = { group = "org.hamcrest", name = "hamcrest-core", version = "2.2
 hamcrest-library = { group = "org.hamcrest", name = "hamcrest-library", version = "2.2" }
 truth = { group = "com.google.truth", name = "truth", version = "1.4.2" }
 
-# Kotlin 测试
-kotlin-test-junit = { group = "org.jetbrains.kotlin", name = "kotlin-test-junit", version.ref = "kotlin-test" }
-kotlin-test-annotations-common = { group = "org.jetbrains.kotlin", name = "kotlin-test-annotations-common", version.ref = "kotlin-test" }
-kotlin-test-common = { group = "org.jetbrains.kotlin", name = "kotlin-test-common", version.ref = "kotlin-test" }
-
 # Robolectric (Android 单元测试)
 robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "robolectric" }
 robolectric-annotations = { group = "org.robolectric", name = "annotations", version.ref = "robolectric" }
 
-# 协程测试
-kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version = "1.8.0" }
+# Kotlin 测试
+kotlin-test-junit = { group = "org.jetbrains.kotlin", name = "kotlin-test-junit", version.ref = "kotlin" }
+kotlin-test-common = { group = "org.jetbrains.kotlin", name = "kotlin-test-common", version.ref = "kotlin" }
+kotlin-test-annotations-common = { group = "org.jetbrains.kotlin", name = "kotlin-test-annotations-common", version.ref = "kotlin" }
+
+# Kotlin 协程测试
+kotlinx-test-coroutines = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "kotlinx-coroutines" }
 
 # 自动化测试
 barista = { group = "com.adevinta.android", name = "barista", version = "4.3.0" }
@@ -87,16 +94,18 @@ mockwebserver = { group = "com.squareup.okhttp3", name = "mockwebserver", versio
 # 数据库测试
 room-testing = { group = "androidx.room", name = "room-testing", version = "2.6.1" }
 
+
 # ============================================
 # [bundles] - 测试依赖包
 # ============================================
 
 [bundles]
+
 unit-test = [
     "junit",
     "mockk",
     "assertj-core",
-    "kotlinx-coroutines-test"
+    "kotlinx-test-coroutines"
 ]
 
 android-unit-test = [
@@ -104,6 +113,27 @@ android-unit-test = [
     "mockk-android",
     "robolectric",
     "androidx-test-core-ktx"
+]
+
+mock-test = [
+    "mockk",
+    "mockk-android",
+    "mockito-core",
+    "mockito-kotlin"
+]
+
+assertion-test = [
+    "assertj-core",
+    "truth",
+    "hamcrest-core",
+    "hamcrest-library"
+]
+
+kotlinx-test = [
+    "kotlin-test-junit",
+    "kotlin-test-common",
+    "kotlin-test-annotations-common",
+    "kotlinx-test-coroutines"
 ]
 
 androidx-test = [
@@ -114,29 +144,18 @@ androidx-test = [
     "androidx-test-ext-junit"
 ]
 
-mock-bundle = [
-    "mockk",
-    "mockk-android",
-    "mockito-core",
-    "mockito-kotlin"
-]
-
-assertion-libs = [
-    "assertj-core",
-    "truth",
-    "hamcrest-library"
-]
-
-compose-test = [
+compose-ui-test = [
     "compose-ui-test-junit4",
     "compose-ui-test-manifest"
 ]
+
 
 # ============================================
 # [plugins] - 测试插件
 # ============================================
 
 [plugins]
+
 junit-jupiter = { id = "org.junit.platform.gradle.plugin", version = "1.10.2" }
 jacoco = { id = "jacoco", version = "0.8.12" }
 test-logger = { id = "com.adarshr.test-logger", version = "4.0.0" }
