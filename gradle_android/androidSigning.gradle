@@ -1,5 +1,5 @@
 Properties properties = new Properties()
-File file = new File("${rootDir.getAbsolutePath()}/../Signing/signing.properties")
+File file = new File("${rootDir.getAbsolutePath()}/../../Signing/signing.properties")
 // File signingPropertiesFile = rootProject.file("signing.properties")
 InputStream inputStream = file.newDataInputStream()
 properties.load(inputStream)
