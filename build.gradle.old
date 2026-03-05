@@ -5,7 +5,9 @@
 //     gradleAuto = false
 // }
 
+// 在 buildscript 块中，通过 classpath 声明插件依赖
 buildscript {
+    // 注意：Android Gradle 插件的版本通常在这里定义
     // ext 必须在 buildscript 块内，所以含 ext 的 gradle 的导入也要放在这里
     apply from: "${rootDir}/gradle_ext/extVersion.gradle"
     // apply from: "gradle_ext/extVersion.gradle" // 效果同上
@@ -13,18 +15,29 @@ buildscript {
 
     repositories {
         google()
+        // 移除 jcenter()，它已废弃
         // jcenter()
         mavenCentral()
     }
 
     dependencies {
+        // 对应 com.android.application / com.android.library
         classpath dependenciesLib.android_tools_build_gradle
+
+        // 对应 org.jetbrains.kotlin.android (或 kotlin-jvm)
         classpath dependenciesLib.kotlin_gradle_plugin
+
+        // 对应 org.jetbrains.kotlin.android.extensions（已废弃，应移除。）
         // classpath dependenciesLib.kotlin_android_extensions
+
+        // 对应 org.greenrobot.greendao
         classpath dependenciesLib.greenrobot_greendao_gradle_plugin
+
+        // 对应 com.neenbedankt.android-apt（已废弃，应移除。）
         classpath dependenciesLib.neenbedankt_gradle_plugins_android_apt
+
+        // 对应 com.alibaba.arouter.register
         classpath dependenciesLib.alibaba_arouter_register
-        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:1.7.0'
 
         // NOTE: Do not place your application dependencies here; they belong
         // in the individual module build.gradle files

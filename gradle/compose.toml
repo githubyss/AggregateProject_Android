@@ -71,31 +71,39 @@ compose-charts = { group = "ma.hubert.compose", name = "charts", version = "0.5.
 compose-core = [
     "compose-ui",
     "compose-foundation",
+    "compose-material",
     "compose-material3",
     "compose-runtime",
-    "compose-activity"
+    "compose-activity",
+]
+
+compose-extensions = [
+    "compose-viewmodel",
+    "compose-hilt-navigation",
+    "compose-constraintlayout",
+    "compose-paging",
 ]
 
 compose-ui-tooling = [
     "compose-ui-tooling",
-    "compose-ui-tooling-preview"
+    "compose-ui-tooling-preview",
 ]
 
 compose-icons = [
     "compose-material-icons-core",
-    "compose-material-icons-extended"
+    "compose-material-icons-extended",
 ]
 
 compose-accompanist = [
     "accompanist-systemuicontroller",
     "accompanist-pager",
     "accompanist-swiperefresh",
-    "accompanist-placeholder"
+    "accompanist-placeholder",
 ]
 
 compose-image-loading = [
     "landscapist-glide",
-    "landscapist-coil"
+    "landscapist-coil",
 ]
 
 

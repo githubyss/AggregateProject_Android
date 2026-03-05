@@ -11,10 +11,10 @@ minSdk = "24"
 targetSdk = "34"
 
 # Kotlin
-kotlin = "1.9.24"
+kotlin = "2.3.0"
 
 # Android 构建插件
-android-gradle-plugin = "8.3.2"
+android-gradle-plugin = "8.13.0"
 
 # AndroidX 核心
 androidx-core = "1.13.0"
@@ -214,11 +214,20 @@ tencent-wechat-android = { group = "com.tencent.mm.opensdk", name = "wechat-sdk-
 
 [bundles]
 
+kotlinx-core = [
+    "kotlinx-coroutines-android",
+]
+
 androidx-core = [
     "androidx-core-ktx",
     "androidx-appcompat",
     "androidx-activity-ktx",
-    "androidx-fragment-ktx"
+    "androidx-fragment-ktx",
+]
+
+androidx-extensions = [
+    "androidx-collection-ktx",
+    "androidx-localbroadcastmanager",
 ]
 
 androidx-lifecycle = [
@@ -226,12 +235,12 @@ androidx-lifecycle = [
     "androidx-lifecycle-viewmodel-ktx",
     "androidx-lifecycle-livedata-ktx",
     "androidx-lifecycle-viewmodel-savedstate-ktx",
-    "androidx-lifecycle-common-java8"
+    "androidx-lifecycle-common-java8",
 ]
 
 androidx-navigation = [
     "androidx-navigation-fragment-ktx",
-    "androidx-navigation-ui-ktx"
+    "androidx-navigation-ui-ktx",
 ]
 
 ui-components = [
@@ -247,7 +256,7 @@ ui-components = [
 
 glide = [
     "glide",
-    "glide-compiler"
+    "glide-compiler",
 ]
 
 coil = [
@@ -261,6 +270,10 @@ lottie = [
     "lottie-compose",
 ]
 
+apng = [
+    "apng-view",
+]
+
 image-loading = [
     "glide",
     "glide-compiler",
@@ -269,7 +282,13 @@ image-loading = [
     "coil-gif",
     "lottie",
     "lottie-compose",
-    "apng-view"
+    "apng-view",
+]
+
+zxing = [
+    "google-zxing-core",
+    "king-zxing-lite",
+    "journeyapps-zxing-android-embedded",
 ]
 
 
