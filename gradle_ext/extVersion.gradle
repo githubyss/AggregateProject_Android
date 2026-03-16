@@ -4,10 +4,10 @@ ext {
     ]
 
     androidVersion = [
-            build_tools_version: '32.0.0', // 用于 Gradle 编译项目的工具版本
-            compile_sdk_version: 32, // 用于编译的 SDK 版本
+            build_tools_version: '35.0.0', // 用于 Gradle 编译项目的工具版本
+            compile_sdk_version: 35, // 用于编译的 SDK 版本
             min_sdk_version: 21, // 最低支持 Android 版本
-            target_sdk_version: 32, // 不能增大到 28 及以上，会禁用 http 访问
+            target_sdk_version: 35, // 不能增大到 28 及以上，会禁用 http 访问
     ]
 
     dependenciesVersion = [

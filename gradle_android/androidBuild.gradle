@@ -58,6 +58,13 @@ android {
         // proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), "${rootDir.getAbsolutePath()}/proguard/proguard-rules.pro"
         consumerProguardFiles "${rootDir.getAbsolutePath()}/proguard/consumer-rules.pro"
+
+        // Java 项目中为 Java 编译器的注解处理器 传递参数，Kotlin 项目需要在 kapt 插件中配置
+        // javaCompileOptions {
+        //     annotationProcessorOptions {
+        //         arguments.put("AROUTER_MODULE_NAME" , project.getName())
+        //     }
+        // }
     }
 
     /** buildTypes：构建类型，主要针对开发生命周期的不同阶段进行配置。 */
@@ -90,6 +97,16 @@ android {
 
 kapt {
     arguments {
-        arg('moduleName', project.getName())
+        /**
+         * ARouter 模块名称注入。
+         * ARouter 是一个 Android 路由框架，它通过注解处理器在编译时生成路由表。为了让 ARouter 正确地生成路由表，需要在编译时注入模块名称。
+         * ARouter 需要在编译时注入模块名称，才能生成对应的路由表。
+         * 这个参数的 key 是固定的，必须是 AROUTER_MODULE_NAME，ARouter 才能正确识别并注入模块名称。
+         * - ARouter 1.2.0 之前版本的 key 是 moduleName。
+         * - ARouter 1.2.0 及以上版本要求注入的参数 key 必须是 AROUTER_MODULE_NAME。
+         * 这个参数的 value 就是我们要注入的模块名称，可以随便写，但建议写成项目的名字，方便区分不同模块生成的路由表。
+         */
+        // arg("moduleName", project.getName())
+        arg("AROUTER_MODULE_NAME" , project.getName())
     }
 }

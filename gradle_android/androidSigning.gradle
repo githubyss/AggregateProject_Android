@@ -9,14 +9,14 @@ def RELEASE_STORE_PASSWORD = properties.getProperty('RELEASE_STORE_PASSWORD')
 def RELEASE_KEY_ALIAS = properties.getProperty('RELEASE_KEY_ALIAS')
 def RELEASE_KEY_PWD = properties.getProperty('RELEASE_KEY_PWD')
 
-println "signing"
-println "signingProperties: ${properties}"
-println ""
-println "RELEASE_STORE_FILE: ${RELEASE_STORE_FILE}"
-println "RELEASE_STORE_PASSWORD: ${RELEASE_STORE_PASSWORD}"
-println "RELEASE_KEY_ALIAS: ${RELEASE_KEY_ALIAS}"
-println "RELEASE_KEY_PWD: ${RELEASE_KEY_PWD}"
-println ""
+// println "signing"
+// println "signingProperties: ${properties}"
+// println ""
+// println "RELEASE_STORE_FILE: ${RELEASE_STORE_FILE}"
+// println "RELEASE_STORE_PASSWORD: ${RELEASE_STORE_PASSWORD}"
+// println "RELEASE_KEY_ALIAS: ${RELEASE_KEY_ALIAS}"
+// println "RELEASE_KEY_PWD: ${RELEASE_KEY_PWD}"
+// println ""
 
 ext {
     signingProperties = [

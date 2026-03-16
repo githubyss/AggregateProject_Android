@@ -6,5 +6,5 @@ object AndroidFeature {
     const val isViewBindingEnabled = true
     const val isDataBindingEnabled = true
     const val isComposeEnabled = true
-    const val isAidlEnabled = false
+    const val isAidlEnabled = true
 }
