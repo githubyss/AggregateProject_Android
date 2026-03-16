@@ -10,6 +10,11 @@ gradlePlugin {
             id = "com.example.android-conventions"
             implementationClass = "AndroidConventionPlugin"
         }
+
+        create("buildLogPlugin") {
+            id = "com.githubyss.build-log-plugin"
+            implementationClass = "com.githubyss.buildsrc.plugin.BuildLogPlugin"
+        }
     }
 }
 

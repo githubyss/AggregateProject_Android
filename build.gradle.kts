@@ -66,6 +66,8 @@ plugins {
 // 配置所有子项目的通用设置
 // 在 subprojects 块内，需要先确保 Kotlin 插件已应用
 subprojects {
+    apply(plugin = "com.githubyss.build-log-plugin")
+
     // 配置公共仓库（Gradle 7+ 推荐在 settings.gradle.kts 中统一管理，但这里也可用）
     // repositories {
     //     mavenCentral()
