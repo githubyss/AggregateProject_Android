@@ -62,10 +62,6 @@ dependencyResolutionManagement {
 
         google() // Android 相关依赖
         mavenCentral() // Kotlin 及其他开源库
-
-        maven(url = "https://jitpack.io")
-        maven(url = "https://maven.aliyun.com/repository/google") // 阿里云仓库，可能包含 ARouter
-        maven(url = "https://maven.aliyun.com/repository/public") // 阿里云仓库，可能包含 ARouter
     }
 
     versionCatalogs {
