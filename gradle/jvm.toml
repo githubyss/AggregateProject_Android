@@ -6,24 +6,9 @@
 [versions]
 # JVM 目标版本（字符串，用于 Kotlin）
 jvmTarget = "1.8"
+jvmTarget8 = "1.8"
 jvmTarget11 = "11"
 jvmTarget17 = "17"
-
-# Kotlin
-# 定义一个统一的 Kotlin 版本，用于插件和 BOM
-kotlin = "2.3.0"
-# 注意：BOM 版本号通常与 Kotlin 版本一致，但有时后缀不同，需确认
-kotlin-bom = "2.3.0"
-kotlinx-datetime = "0.5.0"
-kotlinx-serialization = "1.6.3"
-kotlinx-coroutines = "1.8.0"
-
-# 编译工具
-ksp = "1.9.24-1.0.20" # KSP 版本通常与 Kotlin 编译器版本绑定
-kotlinx-metadata-jvm = "0.8.0"
-
-# Kotlin 构建插件
-kotlin-gradle-plugin = "2.3.0"
 
 # 通用工具库
 guava = "33.2.1-jre"
@@ -54,25 +39,6 @@ reactivex-rxandroid3 = "3.0.2"
 # `module` 和 `group`+`name` 模式都可以，仅写法不同
 [libraries]
 
-# 关键：使用 `module` 来指定完整的依赖坐标，并且保留 `version.ref`
-# Kotlin BOM (统一版本管理 org.jetbrains.kotlin)
-kotlin-bom = { module = "org.jetbrains.kotlin:kotlin-bom", version.ref = "kotlin-bom" }
-
-# Kotlin 核心 (通过 BOM，无需指定版本)
-kotlin-stdlib = { module = "org.jetbrains.kotlin:kotlin-stdlib" }
-kotlin-stdlib-jdk8 = { module = "org.jetbrains.kotlin:kotlin-stdlib-jdk8" }
-kotlin-reflect = { module = "org.jetbrains.kotlin:kotlin-reflect" }
-
-# Kotlin 扩展
-kotlinx-datetime = { group = "org.jetbrains.kotlinx", name = "kotlinx-datetime", version.ref = "kotlinx-datetime" }
-kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
-
-# 协程 (在 android.toml 中会有 Android 版本，在 test.toml 中会有 Test 版本)
-kotlinx-coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
-
-# 编译时工具
-kotlinx-metadata-jvm = { group = "org.jetbrains.kotlinx", name = "kotlinx-metadata-jvm", version.ref = "kotlinx-metadata-jvm" }
-
 # 通用工具
 guava = { group = "com.google.guava", name = "guava", version.ref = "guava" }
 commons-lang3 = { group = "org.apache.commons", name = "commons-lang3", version.ref = "apache-commons" }
@@ -100,26 +66,12 @@ reactivex-rxjava3 = { group = "io.reactivex.rxjava3", name = "rxjava", version.r
 reactivex-rxkotlin3 = { group = "io.reactivex.rxjava3", name = "rxkotlin", version.ref = "reactivex-rxkotlin3" }
 reactivex-rxandroid3 = { group = "io.reactivex.rxjava3", name = "rxandroid", version.ref = "reactivex-rxandroid3" }
 
+
 # ============================================
 # [bundles] - 通用依赖包
 # ============================================
 
 [bundles]
-
-kotlin-common = [
-    "kotlin-stdlib",
-    "kotlin-reflect",
-]
-
-kotlinx-core = [
-    "kotlinx-coroutines-core",
-]
-
-kotlinx-extensions = [
-    "kotlinx-datetime",
-    "kotlinx-serialization-json",
-    "kotlinx-metadata-jvm",
-]
 
 utility-libs = [
     "guava",
@@ -146,13 +98,10 @@ rxjava3 = [
 
 # ============================================
 # [plugins] - 通用插件
+# [plugins] 块定义的别名主要用于在模块的 plugins {} 块中使用 alias
 # ============================================
 
 [plugins]
 
-kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
-kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
-kotlin-kapt = { id = "org.jetbrains.kotlin.kapt", version.ref = "kotlin" }
-kotlin-ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 detekt = { id = "io.gitlab.arturbosch.detekt", version = "1.23.6" }
 spotless = { id = "com.diffplug.spotless", version = "6.25.0" }

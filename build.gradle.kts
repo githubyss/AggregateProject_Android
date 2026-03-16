@@ -11,19 +11,58 @@ plugins {
     // 应用内置的 kotlin-dsl 插件，以改善 .kts 文件的 IDE 支持
     `kotlin-dsl` // 关键：使用反引号，不写版本号
 
-    // 通过 TOML 集中管理插件版本
-    // 这些插件会被应用到所有子项目
-    // 声明：这里有 Android 应用插件，版本是 8.1.1，但先别用
-    alias(androidLibs.plugins.android.application) apply false
-    // 声明：这里有 Android 库插件，版本也是 8.1.1，但也先别用
-    alias(androidLibs.plugins.android.library) apply false
+    /**
+     * 通过 TOML 集中管理插件版本
+     * 这些插件会被应用到所有子项目
+     *
+     * 在这里声明插件版本后，在子项目中就不需要再声明一次了
+     * 子项目中有两种方式应用插件：
+     *
+     * 方式一：直接使用插件 ID 来应用插件，例如：
+     * - Kotlin Gradle 插件
+     * id("org.jetbrains.kotlin.jvm")
+     * id("org.jetbrains.kotlin.kapt")
+     * id("org.jetbrains.kotlin.plugin.serialization")
+     * id("org.jetbrains.kotlin.android")
+     * id("org.jetbrains.kotlin.plugin.parcelize")
+     * - Android Gradle 插件
+     * id("com.android.application")
+     * id("com.android.library")
+     * Gradle 会自动解析到这里 plugins 中声明的版本。
+     *
+     * 方式二：使用别名来应用插件，例如：
+     * alias(kotlinLibs.plugins.kotlin.jvm)
+     * alias(kotlinLibs.plugins.kotlin.android)
+     * alias(androidLibs.plugins.android.application)
+     *
+     * 重要！！：如果在 buildSrc 的 build.gradle.kts 中已经添加了对这些插件的编译时依赖，那么在这里就不需要再添加对这些插件的依赖了，因为 buildSrc 插件已经包含了对这些插件的编译时依赖。
+     */
 
-    alias(androidLibs.plugins.kotlin.android) apply false
-    alias(jvmLibs.plugins.kotlin.jvm) apply false
-    alias(jvmLibs.plugins.kotlin.kapt) apply false
-    alias(jvmLibs.plugins.kotlin.ksp) apply false
+    // 声明插件版本号，但先不使用
+    // Android 应用插件
+    // alias(kotlinLibs.plugins.kotlin.android) apply false
 
+    // alias(androidLibs.plugins.android.application) apply false
+    // alias(androidLibs.plugins.android.library) apply false
+
+    // Kotlin 应用插件
+    // alias(kotlinLibs.plugins.kotlin.jvm) apply false
+    // alias(kotlinLibs.plugins.kotlin.kapt) apply false
+
+    // Kotlin Compose 应用插件
+    alias(kotlinLibs.plugins.kotlin.compose) apply false
+
+    // Kotlin ksp 应用插件
+    alias(kotlinLibs.plugins.kotlin.ksp) apply false
+
+    // hilt 应用插件
     alias(androidLibs.plugins.hilt.android) apply false
+
+    // ARouter 应用插件。官方插件版本，不支持 AGP 8.x。
+    // alias(androidLibs.plugins.alibaba.arouter.register) apply false
+
+    // ARouter 应用插件。社区维护的版本，支持 AGP 8.x。
+    alias(androidLibs.plugins.bsding.arouter.register) apply false
 }
 
 // 配置所有子项目的通用设置
@@ -37,7 +76,7 @@ subprojects {
 
     // 配置公共依赖
     // dependencies {
-    //     implementation(jvmLibs.bundles.kotlin.common)
+    //     implementation(kotlinLibs.bundles.kotlin.common)
     // }
 
     // 4. 配置公共编译选项

@@ -4,8 +4,7 @@
 
 [versions]
 
-compose-bom = "2024.04.01"
-compose-compiler = "1.5.14"
+compose-bom = "2024.09.00"
 accompanist = "0.32.0"
 landscapist = "2.3.6"
 
@@ -112,5 +111,3 @@ compose-image-loading = [
 # ============================================
 
 [plugins]
-
-compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version = "1.5.14" }
