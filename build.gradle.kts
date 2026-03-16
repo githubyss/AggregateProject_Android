@@ -1,11 +1,9 @@
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-
 // build.gradle.kts (根项目)
 // Top-level build file where you can add configuration options common to all sub-projects/modules.
 
 /**
  * 在根项目的 build.gradle.kts 中，搭建一个插件版本管理平台
- * apply false 告诉Gradle：“我在这里声明这个插件和它的版本，但不要立即应用到当前项目（即根项目）。”
+ * apply false 告诉 Gradle：“我在这里声明这个插件和它的版本，但不要立即应用到当前项目（即根项目）。”
  */
 plugins {
     // 应用内置的 kotlin-dsl 插件，以改善 .kts 文件的 IDE 支持
@@ -79,20 +77,16 @@ subprojects {
     //     implementation(kotlinLibs.bundles.kotlin.common)
     // }
 
-    // 4. 配置公共编译选项
-    tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile>().configureEach {
-        compilerOptions {
-            jvmTarget = JvmTarget.fromTarget(jvmLibs.versions.jvmTarget.get())
-        }
-    }
+    // 配置公共编译选项
     // // 方式 A：如果确定所有子项目都应用了 Kotlin 插件，可以直接配置 kotlin 扩展
     // kotlin {
     //     // 扩展级别配置
     //     compilerOptions {
     //         // 使用类型安全的枚举
-    //         // jvmTarget = JvmTarget.JVM_17
-    //         // 或者使用类型安全的 JvmTarget.fromTarget("17") 来设置 JVM 目标
-    //         jvmTarget.set(JvmTarget.fromTarget(jvmLibs.versions.jvmTarget.get()))
+    //         // jvmTarget = JvmTarget.JVM_11
+    //         // 或者使用类型安全的 JvmTarget.fromTarget("11") 来设置 JVM 目标
+    //         jvmTarget.set(JvmTarget.fromTarget(jvmLibs.versions.jvmTarget11.get()))
+
     //         // 如果你之前还配置了其他 kotlinOptions，也需要相应迁移
     //         // 例如：apiVersion.set(KotlinVersion.KOTLIN_1_9)
     //     }
@@ -111,10 +105,26 @@ subprojects {
     // fun Project.configureKotlinOptions() {
     //     kotlin {
     //         compilerOptions {
-    //             jvmTarget = JvmTarget.fromTarget(jvmLibs.versions.jvmTarget.get()
+    //             jvmTarget = JvmTarget.fromTarget(jvmLibs.versions.jvmTarget11.get()
     //         }
     //     }
     // }
+
+    // 可以正确编译的写法
+    tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile>().configureEach {
+        compilerOptions {
+            /**
+             * - jvmTarget：指定 Kotlin 编译器生成的 JVM 字节码的目标版本。它与 Java 的 targetCompatibility 概念完全一致：决定 Kotlin 代码编译后的字节码能在哪个 JVM 上运行。
+             */
+            // 使用类型安全的 JvmTarget.fromTarget() 来设置 JVM 目标
+            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.fromTarget(jvmLibs.versions.jvmTarget11.get()))
+            // 直接使用 JvmTarget 枚举
+            // jvmTarget = JvmTarget.JVM_11
+
+            // 如果你之前还配置了其他 kotlinOptions，也需要相应迁移
+            // 例如：apiVersion.set(KotlinVersion.KOTLIN_1_9)
+        }
+    }
 
     // 5. 添加自定义任务
     tasks.register("hello") {
@@ -125,8 +135,7 @@ subprojects {
 
     // 配置 Android 项目的通用设置
     afterEvaluate {
-        if (plugins.hasPlugin("com.android.application") ||
-            plugins.hasPlugin("com.android.library")) {
+        if (plugins.hasPlugin("com.android.application") || plugins.hasPlugin("com.android.library")) {
 
             extensions.configure<com.android.build.gradle.BaseExtension> {
                 // 1. 从版本目录中读取字符串类型的版本变量
@@ -144,12 +153,54 @@ subprojects {
                 }
 
                 compileOptions {
-                    sourceCompatibility = JavaVersion.VERSION_1_8
-                    targetCompatibility = JavaVersion.VERSION_1_8
+                    /**
+                     * - sourceCompatibility 指定 Java 源代码的语言版本（例如 17 表示代码可以使用 Java 17 的语法特性）。
+                     * - targetCompatibility：指定生成的 Java 字节码的版本（即 .class 文件的格式），决定了该代码能在哪个 JVM 上运行（例如 1.8 表示字节码兼容 Java 8 的虚拟机）。
+                     */
+                    // 将 字符串版本 转换为 JavaVersion 枚举
+                    sourceCompatibility = JavaVersion.toVersion(jvmLibs.versions.jvmTarget11.get())
+                    targetCompatibility = JavaVersion.toVersion(jvmLibs.versions.jvmTarget11.get())
+                    // 直接使用 JavaVersion 枚举
+                    // sourceCompatibility = JavaVersion.VERSION_11
+                    // targetCompatibility = JavaVersion.VERSION_11
                 }
 
+                // 从 Kotlin 2.0.0 开始，kotlinOptions 块已被弃用，推荐使用类型安全的 compilerOptions 块进行配置。
                 // kotlinOptions {
+                //     // Kotlin 编译器直接接受字符串版本
+                //     jvmTarget = jvmLibs.versions.jvmTarget.get()
                 //     jvmTarget = "1.8"
+                // }
+
+                // applicationVariants.configureEach { variant ->
+                //     variant.outputs.configureEach { output ->
+                //         (output as ApkVariantOutputImpl).outputFileName =
+                //             "${variant.versionName}_${variant.buildType.name}.apk"
+                //     }
+                // }
+                // applicationVariants.configureEach {
+                //     // this 指向当前 ApplicationVariant
+                //     outputs.configureEach {
+                //         // this 指向当前 BaseVariantOutput
+                //         (this as com.android.build.gradle.internal.api.ApkVariantOutputImpl).outputFileName =
+                //             "${this@configureEach.versionName}_${this@configureEach.buildType.name}.apk"
+                //     }
+                // }
+                // applicationVariants.configureEach { variant: ApplicationVariant ->
+                //     variant.outputs.configureEach { output ->
+                //         (output as ApkVariantOutputImpl).outputFileName =
+                //             "${variant.versionName}_${variant.buildType.name}.apk"
+                //     }
+                // }
+                // applicationVariants.all { variant ->
+                //     variant.outputs.all { output ->
+                //         output.outputFileName = "${variant.versionName}_${variant.buildType.name}.apk"
+                //     }
+                // }
+                // applicationVariants.all {
+                //     outputs.all {
+                //         (this as ApkVariantOutputImpl).outputFileName = "${this@all.versionName}_${this@all.buildType.name}.apk"
+                //     }
                 // }
             }
         }
