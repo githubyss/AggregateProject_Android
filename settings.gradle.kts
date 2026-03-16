@@ -11,10 +11,25 @@ pluginManagement {
         mavenCentral() // 中央仓库
 
         // 以下为特殊插件的自定义仓库，必须添加
-        maven(url = "https://jitpack.io") // GreenDAO等
-        maven(url = "https://maven.aliyun.com/repository/public") // 阿里云仓库，可能包含ARouter
-        maven(url = "https://maven.aliyun.com/repository/google") // 阿里云仓库，可能包含 ARouter
+        // // 阿里云仓库
+        // maven(url = "https://maven.aliyun.com/repository/central")
+        // maven(url = "https://maven.aliyun.com/repository/public")
+        // maven(url = "https://maven.aliyun.com/repository/google")
+        // maven(url = "https://maven.aliyun.com/repository/gradle-plugin")
+        // maven(url = "https://maven.aliyun.com/repository/apache-snapshots")
+        //
+        // // Github 托管仓库
+        // maven(url = "https://jitpack.io") // GreenDAO等
     }
+    // 作用域2：插件版本映射（可选，适用于特殊插件）
+    // resolutionStrategy {
+    //     eachPlugin {
+    //         if (requested.id.id == "com.alibaba.arouter") {
+    //             // 告诉 Gradle：com.alibaba.arouter 插件对应 com.alibaba:arouter-register
+    //             useModule("com.alibaba:arouter-register:${requested.version}")
+    //         }
+    //     }
+    // }
 }
 
 /**
@@ -34,6 +49,17 @@ dependencyResolutionManagement {
 
     // 作用域3：统一管理所有模块（:app, :library）的依赖仓库
     repositories {
+        // 以下为特殊插件的自定义仓库，必须添加
+        // 阿里云仓库
+        maven(url = "https://maven.aliyun.com/repository/central")
+        maven(url = "https://maven.aliyun.com/repository/public")
+        maven(url = "https://maven.aliyun.com/repository/google")
+        maven(url = "https://maven.aliyun.com/repository/gradle-plugin")
+        maven(url = "https://maven.aliyun.com/repository/apache-snapshots")
+
+        // Github 托管仓库
+        maven(url = "https://jitpack.io") // GreenDAO等
+
         google() // Android 相关依赖
         mavenCentral() // Kotlin 及其他开源库
 
@@ -345,19 +371,21 @@ fun includeModules(vararg moduleNames : String) {
 
 fun ProjectDescriptor.string() : String = """
     ProjectDescriptor(
-            name=${this.name}, path=${this.path},
-            projectDir=${this.projectDir}, 
-            buildFile=${this.buildFile}, 
-            parent=${this.parent?.name},
-            children=[${this.children.joinToString { it.name }}],
-            class=${this::class},
-        ) """
+        class=${this::class},
+        name=${this.name}, path=${this.path},
+        projectDir=${this.projectDir}, 
+        buildFile=${this.buildFile}, 
+        parent=${this.parent?.name},
+        children=[${this.children.joinToString { it.name }}],
+    ) 
+""".trimIndent()
 
 fun Settings.string() : String = """
     Settings(
-            rootProject=${this.rootProject.name}, 
-            rootDir=${this.rootDir}, 
-            settingsDir=${this.settingsDir}, 
-            extra=${this.extra}, 
-            class=${this::class},
-        ) """
+        class=${this::class},
+        rootProject=${this.rootProject.name}, 
+        rootDir=${this.rootDir}, 
+        settingsDir=${this.settingsDir}, 
+        extra=${this.extra}, 
+    ) 
+""".trimIndent()
