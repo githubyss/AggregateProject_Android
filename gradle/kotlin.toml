@@ -6,16 +6,14 @@
 [versions]
 
 # Kotlin 构建插件版本，适用于纯 JVM 项目，通常与 Kotlin 版本一致
-kotlin-gradle-plugin = "2.3.0"
+#kotlin-gradle-plugin = "2.3.0"
 
-# KSP 插件版本，通常与 Kotlin 编译器版本绑定，需确认兼容性，KSP 版本通常与 Kotlin 编译器版本绑定
-kotlin-ksp-gradle-plugin = "1.9.24-1.0.20"
+# BOM 管理版本，通常与 Kotlin 版本一致，但有时后缀不同，需确认
+#kotlin-bom = "2.3.0"
 
 # Kotlin
 # 定义一个统一的 Kotlin 版本，用于插件和 BOM
 kotlin = "2.3.0"
-# 注意：BOM 版本号通常与 Kotlin 版本一致，但有时后缀不同，需确认
-kotlin-bom = "2.3.0"
 
 kotlinx-datetime = "0.5.0"
 kotlinx-serialization = "1.6.3"
@@ -40,15 +38,15 @@ kotlinx-metadata-jvm = "0.8.0"
 # Gradle 插件依赖，通常在 buildscript 或 buildSrc 的 dependencies 块中使用
 # Kotlin Gradle 插件依赖。
 # 对应 [plugins] kotlin-jvm、kotlin-kapt、kotlin-serialization、kotlin-android、kotlin-parcelize
-kotlin-gradle-plugin = { group = "org.jetbrains.kotlin", name = "kotlin-gradle-plugin", version.ref = "kotlin-gradle-plugin" }
+kotlin-gradle-plugin = { group = "org.jetbrains.kotlin", name = "kotlin-gradle-plugin", version.ref = "kotlin" }
 
 # KSP Gradle 插件依赖。
 # 对应 [plugins] kotlin-ksp
-kotlin-ksp-gradle-plugin = { group = "com.google.devtools.ksp", name = "symbol-processing-gradle-plugin", version.ref = "kotlin-ksp-gradle-plugin" }
+kotlin-ksp-gradle-plugin = { group = "com.google.devtools.ksp", name = "symbol-processing-gradle-plugin", version.ref = "kotlin" }
 
 # 关键：使用 `module` 来指定完整的依赖坐标，并且保留 `version.ref`
 # Kotlin BOM (统一版本管理 org.jetbrains.kotlin)
-kotlin-bom = { module = "org.jetbrains.kotlin:kotlin-bom", version.ref = "kotlin-bom" }
+kotlin-bom = { module = "org.jetbrains.kotlin:kotlin-bom", version.ref = "kotlin" }
 
 # Kotlin 核心 (通过 BOM，无需指定版本)
 kotlin-stdlib = { module = "org.jetbrains.kotlin:kotlin-stdlib" }
@@ -100,22 +98,22 @@ kotlinx-coroutines = [
 [plugins]
 
 # Kotlin JVM 插件 (Gradle 插件，适用于纯 JVM 项目)
-kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin-gradle-plugin" } # id("org.jetbrains.kotlin.jvm")
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" } # id("org.jetbrains.kotlin.jvm")
 
 # Kotlin KAPT 插件 (适用于需要注解处理的 JVM/Android 项目，如使用 Dagger/Hilt)
-kotlin-kapt = { id = "org.jetbrains.kotlin.kapt", version.ref = "kotlin-gradle-plugin" } # id("org.jetbrains.kotlin.kapt")
+kotlin-kapt = { id = "org.jetbrains.kotlin.kapt", version.ref = "kotlin" } # id("org.jetbrains.kotlin.kapt")
 
 # Kotlin Serialization 插件 (适用于需要 Kotlinx Serialization 的 JVM/Android 项目)
-kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin-gradle-plugin" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 
 # Kotlin Android 插件 (Gradle 插件，适用于 Android 项目)
-kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin-gradle-plugin" } # id("org.jetbrains.kotlin.android")
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" } # id("org.jetbrains.kotlin.android")
 
 # Kotlin Parcelize 插件 (适用于需要 Parcelable 实现的 Android 项目)
-kotlin-parcelize = { id = "org.jetbrains.kotlin.plugin.parcelize", version.ref = "kotlin-gradle-plugin" } # id("org.jetbrains.kotlin.plugin.parcelize")
+kotlin-parcelize = { id = "org.jetbrains.kotlin.plugin.parcelize", version.ref = "kotlin" } # id("org.jetbrains.kotlin.plugin.parcelize")
 
 # Kotlin Compose 插件 (适用于使用 Jetpack Compose 的 Android 项目)
-kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin-gradle-plugin" } # id("org.jetbrains.kotlin.plugin.compose")
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" } # id("org.jetbrains.kotlin.plugin.compose")
 
 # Kotlin KSP 插件 (适用于需要 Kotlin Symbol Processing 的 JVM/Android 项目，如使用 Room 或其他 KSP 处理器)
-kotlin-ksp = { id = "com.google.devtools.ksp", version.ref = "kotlin-ksp-gradle-plugin" } # id("com.google.devtools.ksp")
+kotlin-ksp = { id = "com.google.devtools.ksp", version.ref = "kotlin" } # id("com.google.devtools.ksp")
