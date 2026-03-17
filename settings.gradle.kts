@@ -67,6 +67,7 @@ dependencyResolutionManagement {
     versionCatalogs {
         // 创建多个独立的版本目录
         create("jvmLibs") { from(files("gradle/jvm.toml")) }
+        create("kotlinLibs") { from(files("gradle/kotlin.toml")) }
         create("androidLibs") { from(files("gradle/android.toml")) }
         create("composeLibs") { from(files("gradle/compose.toml")) }
         create("networkLibs") { from(files("gradle/network.toml")) }
@@ -102,6 +103,7 @@ val commonDir = "$moduleDir/Common"
 val utilityDir = "$moduleDir/Utility"
 val appDir = "$moduleDir/App"
 val demoDir = "$moduleDir/Demo"
+val emptyDir = "$moduleDir/Empty"
 val studyDir = "$moduleDir/Study"
 println("=======================================")
 println("📁 模块目录路径")
@@ -119,9 +121,9 @@ val modulePathMapping = mapOf(
     "CommonLifecycle" to "$commonDir/CommonLifecycle" ,
     "CommonBase" to "$commonDir/CommonBase" ,
     "CommonKit" to "$commonDir/CommonKit" ,
-    "CommonUi" to "$commonDir/CommonUi" ,
     "CommonNet" to "$commonDir/CommonNet" ,
     "CommonRes" to "$commonDir/CommonRes" ,
+    "CommonUi" to "$commonDir/CommonUi" ,
     // Utility
     "UtilityDesignPattern" to "$utilityDir/UtilityDesignPattern" ,
     "UtilityAccessibility" to "$utilityDir/UtilityAccessibility" ,
@@ -130,15 +132,25 @@ val modulePathMapping = mapOf(
     "AppFake" to "$appDir/AppFake" ,
     "AppAutomatic" to "$appDir/AppAutomatic" ,
     "AppMorseCode" to "$appDir/AppMorseCode" ,
+    "AppTempTest" to "$appDir/AppTempTest" ,
     // Demo
     "DemoAndroid" to "$demoDir/DemoAndroid" ,
     "DemoAndroidService" to "$demoDir/DemoAndroidService" ,
-    "DemoJavaKotlin" to "$demoDir/DemoJavaKotlin" ,
+    "DemoAidlLibrary" to "$demoDir/DemoAidlLibrary" ,
+    "DemoAidlClient" to "$demoDir/DemoAidlClient" ,
+    "DemoAidlServer" to "$demoDir/DemoAidlServer" ,
     "DemoArchitecture" to "$demoDir/DemoArchitecture" ,
-    "DemoDesignPattern" to "$demoDir/DemoDesignPattern" ,
+    // "DemoDesignPattern" to "$demoDir/DemoDesignPattern" ,
     "DemoList" to "$demoDir/DemoList" ,
+    "DemoJavaKotlin" to "$demoDir/DemoJavaKotlin" ,
+    // Empty
+    "EmptyAndroidApplication" to "$emptyDir/EmptyAndroidApplication" ,
+    "EmptyAndroidApplicationCompose" to "$emptyDir/EmptyAndroidApplicationCompose" ,
+    "EmptyAndroidLibrary" to "$emptyDir/EmptyAndroidLibrary" ,
+    "EmptyJvmLibrary" to "$emptyDir/EmptyJvmLibrary" ,
     // Study
     "SourceCodeReview" to "$studyDir/SourceCodeReview" ,
+    "CourseAndroid" to "$studyDir/CourseAndroid" ,
 )
 println("=======================================")
 println("🗺️ 模块-路径映射表")
@@ -172,6 +184,13 @@ println("launchApp: $launchApp")
 println("=======================================")
 println("🧱 基础模块（总是包含）")
 includeModules(
+    // Common
+    "CommonBase" ,
+    "CommonKit" ,
+    "CommonNet" ,
+    "CommonRes" ,
+    "CommonUi" ,
+    "CommonLifecycle" ,
 )
 
 println("=======================================")
@@ -184,11 +203,11 @@ when {
         includeModules(
             moduleNames = arrayOf(
                 // Common
-                "CommonKit" ,
-                "CommonUi" ,
-                "CommonRes" ,
                 "CommonBase" ,
+                "CommonKit" ,
                 "CommonNet" ,
+                "CommonRes" ,
+                "CommonUi" ,
                 "CommonLifecycle" ,
                 // Utility
                 "UtilityDesignPattern" ,
@@ -198,15 +217,25 @@ when {
                 "AppFake" ,
                 "AppAutomatic" ,
                 "AppMorseCode" ,
+                "AppTempTest" ,
                 // Demo
-                "DemoJavaKotlin" ,
                 "DemoAndroid" ,
                 "DemoAndroidService" ,
                 "DemoArchitecture" ,
-                "DemoDesignPattern" ,
+                "DemoAidlLibrary" ,
+                "DemoAidlClient" ,
+                "DemoAidlServer" ,
+                // "DemoDesignPattern" ,
                 "DemoList" ,
+                "DemoJavaKotlin" ,
+                // Empty
+                "EmptyAndroidApplication" ,
+                "EmptyAndroidApplicationCompose" ,
+                "EmptyAndroidLibrary" ,
+                "EmptyJvmLibrary" ,
                 // Study
                 "SourceCodeReview" ,
+                "CourseAndroid" ,
             )
         )
     }
@@ -218,9 +247,12 @@ when {
             moduleNames = arrayOf(
                 "DemoAndroid" ,
                 "DemoAndroidService" ,
-                "DemoJavaKotlin" ,
                 "DemoArchitecture" ,
+                "DemoAidlLibrary" ,
+                "DemoAidlClient" ,
+                "DemoAidlServer" ,
                 "DemoList" ,
+                "DemoJavaKotlin" ,
             )
         )
     }
@@ -230,26 +262,38 @@ when {
         println("🎯 单应用构建模式: $launchApp")
         when (launchApp) {
             // Common
+            "CommonBase" -> includeModules("CommonBase")
             "CommonKit" -> includeModules("CommonKit")
-            "CommonUi" -> includeModules("CommonUi" , "CommonKit" , "CommonNet")
-            "CommonNet" -> includeModules("CommonNet" , "CommonKit")
+            "CommonNet" -> includeModules("CommonNet")
+            "CommonRes" -> includeModules("CommonRes")
+            "CommonUi" -> includeModules("CommonUi")
+            "CommonLifecycle" -> includeModules("CommonLifecycle")
             // Utility
             "UtilityDesignPattern" -> includeModules("UtilityDesignPattern")
             "UtilityAccessibility" -> includeModules("UtilityAccessibility")
             "UtilityMorseCode" -> includeModules("UtilityMorseCode")
             // App
-            "AppAutomatic" -> includeModules("AppAutomatic" , "CommonBase" , "CommonKit" , "CommonUi" , "UtilityAccessibility" , "UtilityDesignPattern")
-            "AppFake" -> includeModules("AppFake" , "CommonBase" , "CommonUi" , "CommonKit")
-            "AppMorseCode" -> includeModules("AppMorseCode" , "CommonBase" , "CommonKit" , "CommonUi" , "UtilityMorseCode" , "UtilityDesignPattern")
+            "AppAutomatic" -> includeModules("AppAutomatic" , "UtilityAccessibility" , "UtilityDesignPattern")
+            "AppFake" -> includeModules("AppFake")
+            "AppMorseCode" -> includeModules("AppMorseCode" , "UtilityMorseCode" , "UtilityDesignPattern")
+            "AppTempTest" -> includeModules("AppTempTest")
             // Demo
             "DemoAndroid" -> includeModules("DemoAndroid")
             "DemoAndroidService" -> includeModules("DemoAndroidService")
+            "DemoArchitecture" -> includeModules("DemoArchitecture")
+            "DemoAidlClient" -> includeModules("DemoAidlClient" , "DemoAidlLibrary")
+            "DemoAidlServer" -> includeModules("DemoAidlServer" , "DemoAidlLibrary")
+            // "DemoDesignPattern" -> includeModules("DemoDesignPattern")
+            "DemoList" -> includeModules("DemoList")
             "DemoJavaKotlin" -> includeModules("DemoJavaKotlin")
-            "DemoArchitecture" -> includeModules("DemoArchitecture" , "CommonKit")
-            "DemoDesignPattern" -> includeModules("DemoDesignPattern")
-            "DemoList" -> includeModules("DemoList" , "CommonKit" , "CommonUi" , "CommonNet")
+            // Empty
+            "EmptyAndroidApplication" -> includeModules("EmptyAndroidApplication")
+            "EmptyAndroidApplicationCompose" -> includeModules("EmptyAndroidApplicationCompose")
+            "EmptyAndroidLibrary" -> includeModules("EmptyAndroidLibrary")
+            "EmptyJvmLibrary" -> includeModules("EmptyJvmLibrary")
             // Study
             "SourceCodeReview" -> includeModules("SourceCodeReview")
+            "CourseAndroid" -> includeModules("CourseAndroid")
             else -> println("❌ 未知应用: $launchApp")
         }
     }
