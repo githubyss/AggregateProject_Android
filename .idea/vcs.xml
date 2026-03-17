@@ -1,9 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="VcsDirectoryMappings">
-    <mapping directory="$PROJECT_DIR$" vcs="Git" />
-    <mapping directory="$PROJECT_DIR$/../Demo/DemoAndroid" vcs="Git" />
-    <mapping directory="$PROJECT_DIR$/../Demo/DemoAndroidService" vcs="Git" />
-    <mapping directory="$PROJECT_DIR$/../Demo/DemoJavaKotlinLibrary" vcs="Git" />
+    <mapping directory="" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../../Module/App/AppAutomatic" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../../Module/App/AppFake" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../../Module/App/AppMorseCode" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../../Module/Common/CommonBase" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../../Module/Common/CommonKit" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../../Module/Common/CommonLifecycle" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../../Module/Common/CommonNet" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../../Module/Common/CommonRes" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../../Module/Common/CommonUi" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../../Module/Demo/DemoAidlClient" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../../Module/Demo/DemoAidlLibrary" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../../Module/Demo/DemoAidlServer" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../../Module/Demo/DemoAndroid" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../../Module/Demo/DemoAndroidService" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../../Module/Demo/DemoArchitecture" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../../Module/Demo/DemoJavaKotlin" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../../Module/Demo/DemoList" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../../Module/Empty/EmptyAndroidApplication" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../../Module/Empty/EmptyAndroidApplicationCompose" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../../Module/Empty/EmptyAndroidLibrary" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../../Module/Empty/EmptyJvmLibrary" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../../Module/Study/CourseAndroid" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../../Module/Study/SourceCodeReview" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../../Module/Utility/UtilityAccessibility" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../../Module/Utility/UtilityDesignPattern" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../../Module/Utility/UtilityMorseCode" vcs="Git" />
   </component>
 </project>

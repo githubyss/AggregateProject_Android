@@ -1,6 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="CompilerConfiguration">
-    <bytecodeTargetLevel target="11" />
+    <bytecodeTargetLevel target="11">
+      <module name="AggregateProject.DemoArchitectureLibrary" target="21" />
+      <module name="AggregateProject.DemoListLibrary" target="21" />
+      <module name="App.AggregateProject.AppAutomatic" target="21" />
+      <module name="App.AggregateProject.AppFake" target="21" />
+      <module name="App.AggregateProject.AppMorseCode" target="21" />
+      <module name="Demo.AggregateProject.DemoAndroid" target="21" />
+      <module name="Demo.AggregateProject.DemoAndroidService" target="21" />
+      <module name="Study.AggregateProject.SourceCodeReview" target="21" />
+      <module name="Utility.AggregateProject.UtilityMorseCode" target="21" />
+    </bytecodeTargetLevel>
   </component>
 </project>
